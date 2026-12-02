@@ -1,4 +1,5 @@
 #include "EnemyAICharacter.h"
+#include "DecoyActor.h"
 #include "Net/UnrealNetwork.h"
 
 #include "AIController.h"
@@ -114,6 +115,7 @@ void AEnemyAICharacter::Tick(float DeltaSeconds)
 			EnterPatrol();
 		}
 	}
+	if (FollowDecoy(CurrentTime)) return;
 
 	if (CurrentState == EEnemyAIState::FinalChase)
 	{
@@ -276,6 +278,64 @@ APawn* AEnemyAICharacter::FindNearestPlayer() const
 		}
 	}
 	return NearestPlayer;
+}
+
+ADecoyActor* AEnemyAICharacter::FindBestActiveDecoy() const
+{
+	UWorld* World = GetWorld();
+	if (!World) return nullptr;
+	ADecoyActor* Best = nullptr;
+	float BestDistanceSquared = TNumericLimits<float>::Max();
+	for (TActorIterator<ADecoyActor> It(World); It; ++It)
+	{
+		ADecoyActor* Decoy = *It;
+		if (!IsValid(Decoy) || !Decoy->CanBeHeardFrom(GetActorLocation())) continue;
+		const float DistanceSquared = FVector::DistSquared(GetActorLocation(), Decoy->GetActorLocation());
+		if (DistanceSquared < BestDistanceSquared)
+		{
+			Best = Decoy;
+			BestDistanceSquared = DistanceSquared;
+		}
+	}
+	return Best;
+}
+
+bool AEnemyAICharacter::FollowDecoy(float CurrentTime)
+{
+	ADecoyActor* Decoy = FindBestActiveDecoy();
+	if (!Decoy)
+	{
+		if (bFollowingDecoy)
+		{
+			bFollowingDecoy = false;
+			CurrentDecoy.Reset();
+			if (CurrentState != EEnemyAIState::FinalChase) EnterPatrol();
+		}
+		return false;
+	}
+
+	const bool bNewDecoy = CurrentDecoy.Get() != Decoy;
+	bFollowingDecoy = true;
+	CurrentDecoy = Decoy;
+	CurrentTarget.Reset();
+	LastKnownPlayerLocation = Decoy->GetActorLocation();
+	LastPlayerSeenTime = CurrentTime;
+	bHasPatrolDestination = false;
+	bWaitingAtPatrolPoint = false;
+	if (CurrentState != EEnemyAIState::FinalChase)
+	{
+		SetAIState(EEnemyAIState::Chasing);
+		GetCharacterMovement()->MaxWalkSpeed = ChaseSpeed;
+	}
+	if (FVector::DistSquared(GetActorLocation(), LastKnownPlayerLocation) <= FMath::Square(250.0f))
+	{
+		if (AAIController* AIController = Cast<AAIController>(GetController())) AIController->StopMovement();
+	}
+	else
+	{
+		RequestMoveToLocation(LastKnownPlayerLocation, CurrentTime, bNewDecoy);
+	}
+	return true;
 }
 
 void AEnemyAICharacter::UpdateSight(float CurrentTime)
