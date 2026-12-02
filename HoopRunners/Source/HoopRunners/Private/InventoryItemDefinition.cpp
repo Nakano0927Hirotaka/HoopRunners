@@ -80,11 +80,55 @@ namespace
 		Texture->UpdateResource();
 		return Texture;
 	}
+
+	UTexture2D* CreateDecoyIcon()
+	{
+		constexpr int32 Size = 64;
+		TArray<FColor> Pixels;
+		Pixels.SetNumZeroed(Size * Size);
+		for (int32 Y = 0; Y < Size; ++Y)
+		{
+			for (int32 X = 0; X < Size; ++X)
+			{
+				const int32 DX = X - 32;
+				const int32 DY = Y - 30;
+				const int32 DistanceSquared = DX * DX + DY * DY;
+				if (DistanceSquared <= 22 * 22)
+				{
+					Pixels[Y * Size + X] = DistanceSquared >= 18 * 18
+						? FColor(41, 209, 223, 255) : FColor(18, 89, 142, 255);
+				}
+				if (FMath::Abs(DX) <= 5 && FMath::Abs(DY) <= 5)
+				{
+					Pixels[Y * Size + X] = FColor(255, 245, 140, 255);
+				}
+				if (Y >= 56 && Y <= 58 && X >= 11 && X <= 53)
+				{
+					Pixels[Y * Size + X] = FColor(41, 209, 223, 255);
+				}
+			}
+		}
+		UTexture2D* Texture = UTexture2D::CreateTransient(Size, Size, PF_B8G8R8A8);
+		if (!Texture) return nullptr;
+		Texture->SRGB = true;
+		auto& Mip = Texture->GetPlatformData()->Mips[0];
+		void* Data = Mip.BulkData.Lock(LOCK_READ_WRITE);
+		FMemory::Memcpy(Data, Pixels.GetData(), Pixels.Num() * sizeof(FColor));
+		Mip.BulkData.Unlock();
+		Texture->UpdateResource();
+		return Texture;
+	}
 }
 
 void UInventoryItemDefinition::PostLoad()
 {
 	Super::PostLoad();
+	if (GetFName() == FName(TEXT("DA_Decoy")))
+	{
+		// Editor-only asset icons are unavailable in a packaged game.
+		Icon = CreateDecoyIcon();
+		return;
+	}
 	// 既存サンプルアイテムをEMPとして扱い、名前・効果・アイコンを補正する。
 	if (GetFName() != FName(TEXT("DA_SampleItem")))
 	{

@@ -18,6 +18,7 @@ enum class EInventoryNetworkAction : uint8
 	Pickup,
 	Consume,
 	EMP,
+	Decoy,
 	Drop
 };
 
@@ -38,7 +39,7 @@ public:
 	UPROPERTY(BlueprintAssignable, Category="Inventory")
 	FInventoryChanged OnInventoryChanged;
 
-	// Eは取得／通常使用、Spaceは取得／EMP使用。
+	// Spaceは選択アイテムの使用（空枠なら取得）、Eは取得。
 	// クライアントのtrueは要求送信を表す。確定結果はOnInventoryChangedで通知する。
 	UFUNCTION(BlueprintCallable, Category="Inventory")
 	bool TryInteract();
@@ -63,6 +64,7 @@ public:
 	void UnregisterNearbyPickup(AInventoryPickup* Pickup);
 	bool IsSelectedEMP() const;
 	bool UseSelectedEMP();
+	bool IsSelectedDecoy() const;
 
 protected:
 	virtual void BeginPlay() override;
