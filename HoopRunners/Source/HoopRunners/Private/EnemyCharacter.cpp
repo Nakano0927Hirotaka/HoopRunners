@@ -1,47 +1,36 @@
 #include "EnemyCharacter.h"
 
 #include "AIController.h"
+#include "Animation/AnimInstance.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SceneComponent.h"
-#include "Components/SphereComponent.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "Engine/SkeletalMesh.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/GameStateBase.h"
-#include "GameFramework/PlayerController.h"
 #include "GameFramework/PlayerState.h"
-#include "Navigation/PathFollowingComponent.h"
 #include "NavigationSystem.h"
 #include "Net/UnrealNetwork.h"
 #include "NoiseActor.h"
+#include "DecoyActor.h"
 #include "Perception/AIPerceptionComponent.h"
 #include "Perception/AISenseConfig_Sight.h"
 #include "UObject/UnrealType.h"
-#if WITH_EDITOR
-#include "Framework/Notifications/NotificationManager.h"
-#include "Widgets/Notifications/SNotificationList.h"
-#endif
 
 namespace
 {
-	const FName PlayerTag(TEXT("Player"));
 	const FName CapturedTag(TEXT("Captured"));
 	const FName GemCollectedTag(TEXT("AnyGemCollected"));
 	const FName GemCountProperty(TEXT("Jewly"));
-	constexpr float MoveRequestInterval = 0.35f;
-	constexpr float PatrolArrivalDistance = 100.0f;
 	constexpr float FlankSideDistance = 400.0f;
 	constexpr float FlankBehindDistance = 300.0f;
-	constexpr float PlayerNoiseNotificationCooldown = 3.0f;
 }
 
 AEnemyCharacter::AEnemyCharacter()
 {
-	PrimaryActorTick.bCanEverTick = true;
-	bReplicates = true;
-	SetReplicateMovement(true);
-	AutoPossessAI = EAutoPossessAI::PlacedInWorldOrSpawned;
-	AIControllerClass = AAIController::StaticClass();
+	bAutoRunSharedAI = false;
 
 	// Keep the inherited components used by BP_EnemyCharacter.
 	AIPerception = CreateDefaultSubobject<UAIPerceptionComponent>(TEXT("AIPerception"));
@@ -97,26 +86,58 @@ void AEnemyCharacter::SetState(EEnemyState NewState)
 	OnEnemyStateChanged(NewState);
 }
 
+void AEnemyCharacter::OnSharedStateChanged(EEnemyPatrolChaseState NewState)
+{
+	if (CurrentState == EEnemyState::FullChase) return;
+	SetState(NewState == EEnemyPatrolChaseState::Patrol
+		? EEnemyState::Patrol : EEnemyState::Chase);
+}
+
+bool AEnemyCharacter::ShouldIgnoreNoise(const AActor* Noise) const
+{
+	if (Super::ShouldIgnoreNoise(Noise)) return true;
+	if (const ANoiseActor* Pulse = Cast<ANoiseActor>(Noise))
+	{
+		if (Pulse->bFromMainEnemy) return true;
+	}
+	return Noise->GetOwner() && Noise->GetOwner()->IsA<AEnemyCharacter>();
+}
+
 void AEnemyCharacter::BeginPlay()
 {
 	Super::BeginPlay();
+	// Existing BP_EnemyCharacter assets have a mesh but no animation class.
+	// Apply the shared locomotion AnimBP on both server and simulated clients.
+	if (USkeletalMeshComponent* CharacterMesh = GetMesh())
+	{
+		if (!CharacterMesh->GetSkeletalMeshAsset())
+		{
+			static USkeletalMesh* DefaultMesh = LoadObject<USkeletalMesh>(nullptr,
+				TEXT("/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple"));
+			if (DefaultMesh) CharacterMesh->SetSkeletalMeshAsset(DefaultMesh);
+		}
+		if (!CharacterMesh->GetAnimClass())
+		{
+			static UClass* DefaultAnimClass = LoadClass<UAnimInstance>(nullptr,
+				TEXT("/Game/Characters/Mannequins/Anims/Unarmed/ABP_Unarmed.ABP_Unarmed_C"));
+			if (DefaultAnimClass)
+			{
+				CharacterMesh->SetAnimationMode(EAnimationMode::AnimationBlueprint);
+				CharacterMesh->SetAnimInstanceClass(DefaultAnimClass);
+			}
+		}
+	}
 	AIPerception->SetComponentTickEnabled(false);
 	if (!HasAuthority()) return;
 
-	if (!GetController()) SpawnDefaultController();
-	GetCharacterMovement()->MaxWalkSpeed = PatrolSpeed;
 	GemPickupClass = LoadClass<AActor>(nullptr, TEXT("/Game/Jewelry/Jewly.Jewly_C"));
-	PlayerNoiseClass = LoadClass<AActor>(nullptr,
-		TEXT("/Game/FirstPerson/Blueprints/BP_NoiseActor.BP_NoiseActor_C"));
 	if (GemPickupClass)
 	{
 		for (TActorIterator<AActor> It(GetWorld()); It; ++It) RegisterGemActor(*It);
 		GemSpawnHandle = GetWorld()->AddOnActorSpawnedHandler(
 			FOnActorSpawned::FDelegate::CreateUObject(this, &AEnemyCharacter::OnActorSpawned));
 	}
-	NextSenseTime = GetWorld()->GetTimeSeconds();
 	UpdateGemCollection();
-	EnterPatrol();
 }
 
 void AEnemyCharacter::EndPlay(const EEndPlayReason::Type EndPlayReason)
@@ -150,39 +171,34 @@ void AEnemyCharacter::Tick(float DeltaTime)
 	{
 		StartFullChase();
 	}
-
-	if (CurrentTime >= NextSenseTime)
+	// A decoy takes precedence even over a visible player and full chase.
+	if (FollowDecoy(CurrentTime))
 	{
-		NextSenseTime = CurrentTime + FMath::Max(SenseInterval, 0.05f);
-		if (CurrentState == EEnemyState::FullChase)
+		if (CurrentState == EEnemyState::Chase || CurrentState == EEnemyState::FullChase)
 		{
+			EmitChaseNoise(CurrentTime);
+		}
+		return;
+	}
+
+	if (CurrentState == EEnemyState::FullChase)
+	{
+		if (CurrentTime >= NextSenseTime)
+		{
+			NextSenseTime = CurrentTime + FMath::Max(SenseInterval, 0.05f);
 			if (AActor* Noise = FindBestAudibleNoise())
 			{
 				NotifyPlayerNoiseDetected(Noise, CurrentTime);
 			}
 		}
-		else
-		{
-			UpdateSenses(CurrentTime);
-		}
+	}
+	else
+	{
+		TickSharedAI(CurrentTime, DeltaTime);
 	}
 
 	TryCaptureNearbyPlayer();
-
-	switch (CurrentState)
-	{
-	case EEnemyState::Patrol:
-		TickPatrol(CurrentTime, DeltaTime);
-		break;
-	case EEnemyState::Chase:
-		TickChase(CurrentTime, DeltaTime);
-		break;
-	case EEnemyState::FullChase:
-		TickFullChase(CurrentTime);
-		break;
-	case EEnemyState::Stun:
-		break;
-	}
+	if (CurrentState == EEnemyState::FullChase) TickFullChase(CurrentTime);
 
 	if (CurrentState == EEnemyState::Chase || CurrentState == EEnemyState::FullChase)
 	{
@@ -190,182 +206,61 @@ void AEnemyCharacter::Tick(float DeltaTime)
 	}
 }
 
-void AEnemyCharacter::GatherPlayers(TArray<APawn*>& OutPlayers) const
-{
-	OutPlayers.Reset();
-	const UWorld* World = GetWorld();
-	if (!World) return;
-
-	for (FConstPlayerControllerIterator It = World->GetPlayerControllerIterator(); It; ++It)
-	{
-		if (const APlayerController* LocalController = It->Get())
-		{
-			if (APawn* Pawn = LocalController->GetPawn()) OutPlayers.AddUnique(Pawn);
-		}
-	}
-	for (TActorIterator<APawn> It(World); It; ++It)
-	{
-		if (It->ActorHasTag(PlayerTag)) OutPlayers.AddUnique(*It);
-	}
-}
-
-bool AEnemyCharacter::IsAvailablePlayer(const APawn* Player) const
-{
-	return IsValid(Player) && Player != this && !Player->ActorHasTag(CapturedTag);
-}
-
-APawn* AEnemyCharacter::FindNearestVisiblePlayer(FVector& OutLocation) const
+ADecoyActor* AEnemyCharacter::FindBestActiveDecoy() const
 {
 	UWorld* World = GetWorld();
 	if (!World) return nullptr;
-
-	FVector EyeLocation;
-	FRotator EyeRotation;
-	GetActorEyesViewPoint(EyeLocation, EyeRotation);
-	const float MinDot = FMath::Cos(FMath::DegreesToRadians(SightHalfAngleDegrees));
+	ADecoyActor* Best = nullptr;
 	float BestDistanceSquared = TNumericLimits<float>::Max();
-	APawn* BestPlayer = nullptr;
-	TArray<APawn*> Players;
-	GatherPlayers(Players);
-
-	for (APawn* Player : Players)
+	for (TActorIterator<ADecoyActor> It(World); It; ++It)
 	{
-		if (!IsAvailablePlayer(Player)) continue;
-		const FVector TargetLocation = Player->GetPawnViewLocation();
-		const FVector ToTarget = TargetLocation - EyeLocation;
-		const float DistanceSquared = ToTarget.SizeSquared();
-		if (DistanceSquared <= SMALL_NUMBER || DistanceSquared > FMath::Square(SightRange)
-			|| FVector::DotProduct(GetActorForwardVector(), ToTarget.GetSafeNormal()) < MinDot)
-		{
-			continue;
-		}
-
-		FCollisionQueryParams Params(SCENE_QUERY_STAT(MainEnemySight), false, this);
-		FHitResult Hit;
-		if (World->LineTraceSingleByChannel(Hit, EyeLocation, TargetLocation, ECC_Visibility, Params)
-			&& Hit.GetActor() != Player)
-		{
-			continue;
-		}
+		ADecoyActor* Decoy = *It;
+		if (!IsValid(Decoy) || !Decoy->CanBeHeardFrom(GetActorLocation())) continue;
+		const float DistanceSquared = FVector::DistSquared(GetActorLocation(), Decoy->GetActorLocation());
 		if (DistanceSquared < BestDistanceSquared)
 		{
+			Best = Decoy;
 			BestDistanceSquared = DistanceSquared;
-			BestPlayer = Player;
-			OutLocation = TargetLocation;
 		}
 	}
-	return BestPlayer;
+	return Best;
 }
 
-APawn* AEnemyCharacter::FindNearestPlayer() const
+bool AEnemyCharacter::FollowDecoy(float CurrentTime)
 {
-	TArray<APawn*> Players;
-	GatherPlayers(Players);
-	APawn* BestPlayer = nullptr;
-	float BestDistanceSquared = TNumericLimits<float>::Max();
-	for (APawn* Player : Players)
+	ADecoyActor* Decoy = FindBestActiveDecoy();
+	if (!Decoy)
 	{
-		if (!IsAvailablePlayer(Player)) continue;
-		const float DistanceSquared = FVector::DistSquared(GetActorLocation(), Player->GetActorLocation());
-		if (DistanceSquared < BestDistanceSquared)
+		if (bFollowingDecoy)
 		{
-			BestDistanceSquared = DistanceSquared;
-			BestPlayer = Player;
+			bFollowingDecoy = false;
+			CurrentDecoy.Reset();
+			CurrentNoise.Reset();
+			if (CurrentState == EEnemyState::Chase) EnterPatrol();
 		}
-	}
-	return BestPlayer;
-}
-
-AActor* AEnemyCharacter::FindBestAudibleNoise() const
-{
-	UWorld* World = GetWorld();
-	if (!World) return nullptr;
-
-	AActor* BestNoise = nullptr;
-	float BestRemainingTime = 0.0f;
-	auto ConsiderNoise = [this, &BestNoise, &BestRemainingTime](AActor* Noise,
-		float Radius, float RemainingTime)
-	{
-		if (!IsValid(Noise) || (Noise->GetOwner() && Noise->GetOwner()->IsA<AEnemyCharacter>())
-			|| CompletedNoises.Contains(TWeakObjectPtr<AActor>(Noise)) || RemainingTime <= 0.0f
-			|| Radius <= 0.0f || FVector::DistSquared(GetActorLocation(), Noise->GetActorLocation())
-				> FMath::Square(Radius))
-		{
-			return;
-		}
-		if (RemainingTime > BestRemainingTime)
-		{
-			BestRemainingTime = RemainingTime;
-			BestNoise = Noise;
-		}
-	};
-
-	for (TActorIterator<ANoiseActor> It(World); It; ++It)
-	{
-		ANoiseActor* Noise = *It;
-		if (IsValid(Noise) && !Noise->bFromMainEnemy)
-		{
-			ConsiderNoise(Noise, Noise->Radius, Noise->GetRemainingDuration());
-		}
+		return false;
 	}
 
-	// Player Blueprints spawn BP_NoiseActor, which inherits AActor rather than ANoiseActor.
-	if (PlayerNoiseClass)
+	const bool bNewDecoy = CurrentDecoy.Get() != Decoy;
+	bFollowingDecoy = true;
+	CurrentDecoy = Decoy;
+	CurrentTarget.Reset();
+	CurrentNoise = Decoy;
+	LastKnownLocation = Decoy->GetActorLocation();
+	LastStimulusTime = CurrentTime;
+	bHasPatrolTarget = false;
+	bWaitingAtPatrolPoint = false;
+	SetSharedState(EEnemyPatrolChaseState::Chase);
+	GetCharacterMovement()->MaxWalkSpeed = ChaseSpeed;
+	if (FVector::DistSquared(GetActorLocation(), LastKnownLocation) <= FMath::Square(250.0f))
 	{
-		const FNumericProperty* RadiusProperty = FindFProperty<FNumericProperty>(
-			PlayerNoiseClass.Get(), TEXT("Radius"));
-		const FNumericProperty* DurationProperty = FindFProperty<FNumericProperty>(
-			PlayerNoiseClass.Get(), TEXT("Duration"));
-		for (TActorIterator<AActor> It(World, PlayerNoiseClass.Get()); It; ++It)
-		{
-			AActor* Noise = *It;
-			float Radius = RadiusProperty ? static_cast<float>(RadiusProperty->GetFloatingPointPropertyValue(
-				RadiusProperty->ContainerPtrToValuePtr<void>(Noise))) : 0.0f;
-			if (const USphereComponent* Range = Noise->FindComponentByClass<USphereComponent>())
-			{
-				Radius = Range->GetScaledSphereRadius();
-			}
-			const float Duration = DurationProperty ? static_cast<float>(
-				DurationProperty->GetFloatingPointPropertyValue(
-					DurationProperty->ContainerPtrToValuePtr<void>(Noise))) : 0.0f;
-			ConsiderNoise(Noise, Radius, Duration - Noise->GetGameTimeSinceCreation());
-		}
+		if (AAIController* AIController = Cast<AAIController>(GetController())) AIController->StopMovement();
 	}
-	return BestNoise;
-}
-
-bool AEnemyCharacter::IsPlayerNoise(const AActor* Noise) const
-{
-	if (!IsValid(Noise)) return false;
-	if (PlayerNoiseClass && Noise->IsA(PlayerNoiseClass.Get())) return true;
-	const APawn* SourcePawn = Noise->GetInstigator();
-	if (!SourcePawn) SourcePawn = Cast<APawn>(Noise->GetOwner());
-	return SourcePawn && (SourcePawn->IsPlayerControlled() || SourcePawn->ActorHasTag(PlayerTag));
-}
-
-void AEnemyCharacter::NotifyPlayerNoiseDetected(AActor* Noise, float CurrentTime)
-{
-	if (!IsPlayerNoise(Noise) || LastNotifiedPlayerNoise.Get() == Noise
-		|| CurrentTime < NextPlayerNoiseNotificationTime)
+	else
 	{
-		return;
+		RequestMove(LastKnownLocation, CurrentTime, bNewDecoy);
 	}
-	LastNotifiedPlayerNoise = Noise;
-	NextPlayerNoiseNotificationTime = CurrentTime + PlayerNoiseNotificationCooldown;
-	UE_LOG(LogTemp, Display, TEXT("%s detected player noise from %s at %s"),
-		*GetName(), *Noise->GetName(), *Noise->GetActorLocation().ToCompactString());
-#if WITH_EDITOR
-	if (GIsEditor && !IsRunningCommandlet())
-	{
-		FNotificationInfo Info(FText::FromString(FString::Printf(
-			TEXT("%s: プレイヤーの騒音を検知"), *GetName())));
-		Info.ExpireDuration = 3.0f;
-		Info.bUseThrobber = false;
-		Info.bUseSuccessFailIcons = false;
-		Info.bUseLargeFont = false;
-		FSlateNotificationManager::Get().AddNotification(Info);
-	}
-#endif
+	return true;
 }
 
 void AEnemyCharacter::NotifyGemCollected()
@@ -439,152 +334,6 @@ void AEnemyCharacter::UpdateGemCollection()
 	}
 }
 
-void AEnemyCharacter::UpdateSenses(float CurrentTime)
-{
-	for (auto It = CompletedNoises.CreateIterator(); It; ++It)
-	{
-		if (!It->IsValid()) It.RemoveCurrent();
-	}
-	AActor* AudibleNoise = FindBestAudibleNoise();
-	if (AudibleNoise) NotifyPlayerNoiseDetected(AudibleNoise, CurrentTime);
-	FVector VisibleLocation = FVector::ZeroVector;
-	if (APawn* VisiblePlayer = FindNearestVisiblePlayer(VisibleLocation))
-	{
-		const bool bNewTarget = CurrentState != EEnemyState::Chase
-			|| CurrentTarget.Get() != VisiblePlayer;
-		CurrentTarget = VisiblePlayer;
-		CurrentNoise.Reset();
-		LastKnownLocation = VisibleLocation;
-		LastStimulusTime = CurrentTime;
-		bHasPatrolTarget = false;
-		bWaitingAtPatrolPoint = false;
-		SetState(EEnemyState::Chase);
-		GetCharacterMovement()->MaxWalkSpeed = ChaseSpeed;
-		RequestMove(LastKnownLocation, CurrentTime, bNewTarget);
-		return;
-	}
-
-	CurrentTarget.Reset();
-	if (AActor* Noise = AudibleNoise)
-	{
-		const bool bNewNoise = CurrentState != EEnemyState::Chase || CurrentNoise.Get() != Noise;
-		CurrentNoise = Noise;
-		LastKnownLocation = Noise->GetActorLocation();
-		LastStimulusTime = CurrentTime;
-		bHasPatrolTarget = false;
-		bWaitingAtPatrolPoint = false;
-		SetState(EEnemyState::Chase);
-		GetCharacterMovement()->MaxWalkSpeed = ChaseSpeed;
-		RequestMove(LastKnownLocation, CurrentTime, bNewNoise);
-		return;
-	}
-
-	if (CurrentState == EEnemyState::Chase
-		&& CurrentTime - LastStimulusTime >= LoseSightChaseDuration)
-	{
-		EnterPatrol();
-	}
-}
-
-void AEnemyCharacter::EnterPatrol()
-{
-	if (!HasAuthority()) return;
-	CurrentTarget.Reset();
-	CurrentNoise.Reset();
-	bHasPatrolTarget = false;
-	bWaitingAtPatrolPoint = false;
-	SetState(EEnemyState::Patrol);
-	GetCharacterMovement()->MaxWalkSpeed = PatrolSpeed;
-	if (AAIController* LocalController = Cast<AAIController>(GetController())) LocalController->StopMovement();
-	NextPatrolActionTime = GetWorld()->GetTimeSeconds();
-}
-
-void AEnemyCharacter::ChoosePatrolPoint(float CurrentTime)
-{
-	UNavigationSystemV1* Navigation = FNavigationSystem::GetCurrent<UNavigationSystemV1>(GetWorld());
-	FNavLocation Point;
-	if (!Navigation || !Navigation->GetRandomReachablePointInRadius(
-		GetActorLocation(), PatrolRadius, Point))
-	{
-		NextPatrolActionTime = CurrentTime + 1.0f;
-		return;
-	}
-	CurrentPatrolLocation = Point.Location;
-	bHasPatrolTarget = RequestMove(CurrentPatrolLocation, CurrentTime, true);
-	if (!bHasPatrolTarget) NextPatrolActionTime = CurrentTime + 0.5f;
-}
-
-void AEnemyCharacter::TickPatrol(float CurrentTime, float DeltaTime)
-{
-	if (bWaitingAtPatrolPoint)
-	{
-		AddActorWorldRotation(FRotator(0.0f, 90.0f * DeltaTime, 0.0f));
-		if (CurrentTime >= NextPatrolActionTime)
-		{
-			bWaitingAtPatrolPoint = false;
-			ChoosePatrolPoint(CurrentTime);
-		}
-		return;
-	}
-	if (!bHasPatrolTarget)
-	{
-		if (CurrentTime >= NextPatrolActionTime) ChoosePatrolPoint(CurrentTime);
-		return;
-	}
-	if (FVector::DistSquared(GetActorLocation(), CurrentPatrolLocation)
-		<= FMath::Square(PatrolArrivalDistance))
-	{
-		if (AAIController* LocalController = Cast<AAIController>(GetController())) LocalController->StopMovement();
-		bHasPatrolTarget = false;
-		bWaitingAtPatrolPoint = true;
-		NextPatrolActionTime = CurrentTime + FMath::FRandRange(
-			FMath::Min(PatrolWaitMin, PatrolWaitMax), FMath::Max(PatrolWaitMin, PatrolWaitMax));
-		return;
-	}
-	if (AAIController* LocalController = Cast<AAIController>(GetController()))
-	{
-		if (LocalController->GetMoveStatus() == EPathFollowingStatus::Idle && CurrentTime >= NextMoveTime)
-		{
-			bHasPatrolTarget = false;
-			NextPatrolActionTime = CurrentTime + 0.25f;
-		}
-	}
-}
-
-void AEnemyCharacter::TickChase(float CurrentTime, float DeltaTime)
-{
-	if (CurrentTime - LastStimulusTime >= LoseSightChaseDuration)
-	{
-		EnterPatrol();
-		return;
-	}
-	if (CurrentNoise.IsValid()
-		&& FVector::DistSquared(GetActorLocation(), CurrentNoise->GetActorLocation())
-			<= FMath::Square(NoiseArrivalDistance))
-	{
-		CompletedNoises.Add(CurrentNoise);
-		CurrentNoise.Reset();
-		if (AAIController* LocalController = Cast<AAIController>(GetController())) LocalController->StopMovement();
-	}
-	if (!CurrentTarget.IsValid() && !CurrentNoise.IsValid()
-		&& FVector::DistSquared(GetActorLocation(), LastKnownLocation)
-			<= FMath::Square(NoiseArrivalDistance))
-	{
-		AddActorWorldRotation(FRotator(0.0f, SearchTurnDegreesPerSecond * DeltaTime, 0.0f));
-		return;
-	}
-	RequestMove(LastKnownLocation, CurrentTime);
-}
-
-bool AEnemyCharacter::RequestMove(const FVector& Destination, float CurrentTime, bool bForce)
-{
-	if (!bForce && CurrentTime < NextMoveTime) return true;
-	NextMoveTime = CurrentTime + MoveRequestInterval;
-	AAIController* LocalController = Cast<AAIController>(GetController());
-	return LocalController && LocalController->MoveToLocation(Destination, PatrolArrivalDistance)
-		!= EPathFollowingRequestResult::Failed;
-}
-
 void AEnemyCharacter::StartFullChase()
 {
 	if (!HasAuthority() || !GetWorld()) return;
@@ -599,6 +348,7 @@ void AEnemyCharacter::StartFullChase()
 	bHasPatrolTarget = false;
 	bWaitingAtPatrolPoint = false;
 	SetState(EEnemyState::FullChase);
+	SetSharedState(EEnemyPatrolChaseState::Chase);
 	GetCharacterMovement()->MaxWalkSpeed = ChaseSpeed;
 	if (AAIController* LocalController = Cast<AAIController>(GetController())) LocalController->StopMovement();
 	NextFlankSwitchTime = 0.0f;

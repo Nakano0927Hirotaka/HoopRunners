@@ -1,10 +1,11 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "GameFramework/Character.h"
+#include "EnemyBaseCharacter.h"
 #include "EnemyCharacter.generated.h"
 
 class ANoiseActor;
+class ADecoyActor;
 class APawn;
 class UAIPerceptionComponent;
 class UAISenseConfig_Sight;
@@ -20,7 +21,7 @@ enum class EEnemyState : uint8
 
 // Server-authoritative main enemy. Clients receive movement and the visible state.
 UCLASS(Blueprintable)
-class HOOPRUNNERS_API AEnemyCharacter : public ACharacter
+class HOOPRUNNERS_API AEnemyCharacter : public AEnemyBaseCharacter
 {
 	GENERATED_BODY()
 
@@ -53,14 +54,12 @@ public:
 		UObject* WorldContextObject, TSubclassOf<AEnemyCharacter> EnemyClass,
 		const FTransform& SpawnTransform);
 
-	// Retained for existing Blueprint references.
-	bool bHasPatrolTarget = false;
-	FVector CurrentPatrolLocation = FVector::ZeroVector;
-
 protected:
 	virtual void PostInitializeComponents() override;
 	virtual void BeginPlay() override;
 	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
+	virtual void OnSharedStateChanged(EEnemyPatrolChaseState NewState) override;
+	virtual bool ShouldIgnoreNoise(const AActor* Noise) const override;
 
 	// Kept for Blueprint component references; server sight decisions use explicit traces.
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="AI|Vision")
@@ -68,37 +67,6 @@ protected:
 
 	UPROPERTY()
 	TObjectPtr<UAISenseConfig_Sight> SightConfig;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="AI|Movement", meta=(ClampMin="0.0"))
-	float PatrolSpeed = 350.0f;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="AI|Movement", meta=(ClampMin="0.0"))
-	float ChaseSpeed = 700.0f;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="AI|Vision", meta=(ClampMin="0.0"))
-	float SightRange = 5000.0f;
-
-	// Half of the 60-degree field of view.
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="AI|Vision", meta=(ClampMin="1.0", ClampMax="89.0"))
-	float SightHalfAngleDegrees = 30.0f;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="AI|Vision", meta=(ClampMin="0.05"))
-	float SenseInterval = 0.15f;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="AI|Patrol", meta=(ClampMin="0.0"))
-	float PatrolRadius = 3000.0f;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="AI|Patrol", meta=(ClampMin="0.0"))
-	float PatrolWaitMin = 1.0f;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="AI|Patrol", meta=(ClampMin="0.0"))
-	float PatrolWaitMax = 3.0f;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="AI|Chase", meta=(ClampMin="0.0"))
-	float LoseSightChaseDuration = 5.0f;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="AI|Chase", meta=(ClampMin="0.0"))
-	float SearchTurnDegreesPerSecond = 120.0f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="AI|Capture", meta=(ClampMin="0.0"))
 	float CaptureDistance = 200.0f;
@@ -121,9 +89,6 @@ protected:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="AI|Noise", meta=(ClampMin="0.05"))
 	float EmittedNoiseInterval = 0.5f;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="AI|Noise", meta=(ClampMin="0.0"))
-	float NoiseArrivalDistance = 200.0f;
 
 	UPROPERTY(ReplicatedUsing=OnRep_CurrentState, VisibleAnywhere, BlueprintReadOnly, Category="AI")
 	EEnemyState CurrentState = EEnemyState::Patrol;
@@ -148,48 +113,26 @@ protected:
 
 private:
 	void SetState(EEnemyState NewState);
-	void GatherPlayers(TArray<APawn*>& OutPlayers) const;
-	bool IsAvailablePlayer(const APawn* Player) const;
-	APawn* FindNearestVisiblePlayer(FVector& OutLocation) const;
-	APawn* FindNearestPlayer() const;
-	AActor* FindBestAudibleNoise() const;
-	bool IsPlayerNoise(const AActor* Noise) const;
-	void NotifyPlayerNoiseDetected(AActor* Noise, float CurrentTime);
+	ADecoyActor* FindBestActiveDecoy() const;
+	bool FollowDecoy(float CurrentTime);
 	void UpdateGemCollection();
 	void RegisterGemActor(AActor* Actor);
 	void OnActorSpawned(AActor* Actor);
-	void UpdateSenses(float CurrentTime);
-	void EnterPatrol();
-	void TickPatrol(float CurrentTime, float DeltaTime);
-	void TickChase(float CurrentTime, float DeltaTime);
 	void TickFullChase(float CurrentTime);
-	void ChoosePatrolPoint(float CurrentTime);
-	bool RequestMove(const FVector& Destination, float CurrentTime, bool bForce = false);
 	void TryCaptureNearbyPlayer();
 	void CapturePlayer(APawn* Player);
 	void EmitChaseNoise(float CurrentTime);
 	void EndStun();
 
-	TWeakObjectPtr<APawn> CurrentTarget;
-	TWeakObjectPtr<AActor> CurrentNoise;
-	TSet<TWeakObjectPtr<AActor>> CompletedNoises;
-	TWeakObjectPtr<AActor> LastNotifiedPlayerNoise;
+	TWeakObjectPtr<ADecoyActor> CurrentDecoy;
+	bool bFollowingDecoy = false;
 	TSet<TWeakObjectPtr<AActor>> ObservedGems;
 	TWeakObjectPtr<AActor> BoundCageActor;
 	UPROPERTY(Transient)
 	TSubclassOf<AActor> GemPickupClass;
-	UPROPERTY(Transient)
-	TSubclassOf<AActor> PlayerNoiseClass;
 	FDelegateHandle GemSpawnHandle;
-	FVector LastKnownLocation = FVector::ZeroVector;
-	float LastStimulusTime = 0.0f;
-	float NextSenseTime = 0.0f;
-	float NextMoveTime = 0.0f;
-	float NextPatrolActionTime = 0.0f;
 	float NextNoiseTime = 0.0f;
-	float NextPlayerNoiseNotificationTime = 0.0f;
 	float NextFlankSwitchTime = 0.0f;
-	bool bWaitingAtPatrolPoint = false;
 	bool bAnyGemCollected = false;
 	bool bResumeFullChaseAfterStun = false;
 	bool bFlankLeft = false;

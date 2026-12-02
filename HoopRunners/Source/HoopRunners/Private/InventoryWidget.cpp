@@ -29,19 +29,31 @@ void UInventoryWidget::SetInventoryComponent(UInventoryComponent* InInventory)
 	RefreshInventory();
 }
 
-void UInventoryWidget::SetActionPrompt(bool bVisible, bool bEMPSelected)
+void UInventoryWidget::SetActionPrompt(bool bCanPickup, bool bCanUseItem,
+	EInventoryItemUseType SelectedUseType)
 {
 	// 選択中のアイテムに合わせて案内文と表示状態を設定する。
 	EnsurePickupPrompt();
 	if (ActionPromptText)
 	{
-		ActionPromptText->SetText(FText::FromString(bEMPSelected
-			? TEXT("スペースキーでEMP発動")
-			: TEXT("スペースキーで取得")));
+		FString Prompt;
+		if (bCanPickup) Prompt = TEXT("Eキーで取得");
+		if (bCanUseItem)
+		{
+			const TCHAR* UsePrompt = SelectedUseType == EInventoryItemUseType::EMP
+				? TEXT("スペースキーでEMP発動")
+				: SelectedUseType == EInventoryItemUseType::Decoy
+					? TEXT("スペースキーでデコイ設置") : TEXT("スペースキーで使用");
+			if (!Prompt.IsEmpty()) Prompt += TEXT(" / ");
+			Prompt += UsePrompt;
+		}
+		if (bCanPickup && !bCanUseItem) Prompt = TEXT("E/スペースキーで取得");
+		ActionPromptText->SetText(FText::FromString(Prompt));
 	}
 	if (PickupPromptBackground)
 	{
-		PickupPromptBackground->SetVisibility(bVisible ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Collapsed);
+		PickupPromptBackground->SetVisibility(bCanPickup || bCanUseItem
+			? ESlateVisibility::HitTestInvisible : ESlateVisibility::Collapsed);
 	}
 }
 

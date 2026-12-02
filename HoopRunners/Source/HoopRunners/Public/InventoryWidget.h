@@ -22,7 +22,7 @@ public:
 	// 選択状態、アイコン、個数を枠へ反映する。
 	void RefreshInventory();
 	// 取得範囲や選択アイテムに応じて操作案内を切り替える。
-	void SetActionPrompt(bool bVisible, bool bEMPSelected);
+	void SetActionPrompt(bool bCanPickup, bool bCanUseItem, EInventoryItemUseType SelectedUseType);
 
 protected:
 	virtual void NativeConstruct() override;

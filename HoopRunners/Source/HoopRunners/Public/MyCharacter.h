@@ -66,7 +66,7 @@ struct FNoiseData
     float Radius = 500.f;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite)
-    float Duration = 60.f;
+    float Duration = 1.f;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite)
     float Interval = 1.f;

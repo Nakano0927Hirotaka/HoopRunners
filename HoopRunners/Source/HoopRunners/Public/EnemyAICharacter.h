@@ -4,6 +4,8 @@
 #include "GameFramework/Character.h"
 #include "EnemyAICharacter.generated.h"
 
+class ADecoyActor;
+
 // 敵キャラクターの行動状態を表す列挙型。
 UENUM(BlueprintType)
 enum class EEnemyAIState : uint8
@@ -86,6 +88,8 @@ private:
 	void GatherPlayerPawns(TArray<APawn*>& OutPlayers) const;
 	bool FindVisiblePlayer(APawn*& OutPlayer, FVector& OutPlayerLocation) const;
 	APawn* FindNearestPlayer() const;
+	ADecoyActor* FindBestActiveDecoy() const;
+	bool FollowDecoy(float CurrentTime);
 	void UpdateSight(float CurrentTime);
 	void UpdateFinalTarget(float CurrentTime);
 	void SetAIState(EEnemyAIState NewState);
@@ -107,6 +111,8 @@ private:
 
 	// 追跡対象、巡回地点、各種タイマーなどの内部状態。
 	TWeakObjectPtr<APawn> CurrentTarget;
+	TWeakObjectPtr<ADecoyActor> CurrentDecoy;
+	bool bFollowingDecoy = false;
 	FVector PatrolOrigin = FVector::ZeroVector;
 	FVector CurrentDestination = FVector::ZeroVector;
 	FVector LastKnownPlayerLocation = FVector::ZeroVector;
