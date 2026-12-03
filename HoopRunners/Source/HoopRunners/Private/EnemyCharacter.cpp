@@ -21,7 +21,7 @@
 
 namespace
 {
-	const FName CapturedTag(TEXT("Captured"));
+	const FName EnemyCharacterCapturedTag(TEXT("Captured"));
 	const FName GemCollectedTag(TEXT("AnyGemCollected"));
 	const FName GemCountProperty(TEXT("Jewly"));
 	constexpr float FlankSideDistance = 400.0f;
@@ -301,7 +301,7 @@ void AEnemyCharacter::OnGemOverlap(AActor* GemActor, AActor* OtherActor)
 void AEnemyCharacter::OnCageEndOverlap(AActor*, AActor* OtherActor)
 {
 	APawn* Player = Cast<APawn>(OtherActor);
-	if (HasAuthority() && IsValid(Player) && Player->ActorHasTag(CapturedTag))
+	if (HasAuthority() && IsValid(Player) && Player->ActorHasTag(EnemyCharacterCapturedTag))
 	{
 		ReleaseCapturedPlayer(Player);
 	}
@@ -467,7 +467,7 @@ void AEnemyCharacter::CapturePlayer(APawn* Player)
 		return;
 	}
 
-	Player->Tags.AddUnique(CapturedTag);
+	Player->Tags.AddUnique(EnemyCharacterCapturedTag);
 	if (AAIController* LocalController = Cast<AAIController>(GetController())) LocalController->StopMovement();
 	if (ACharacter* Character = Cast<ACharacter>(Player))
 	{
@@ -481,7 +481,7 @@ void AEnemyCharacter::CapturePlayer(APawn* Player)
 
 void AEnemyCharacter::ReleaseCapturedPlayer(APawn* Player)
 {
-	if (HasAuthority() && IsValid(Player)) Player->Tags.Remove(CapturedTag);
+	if (HasAuthority() && IsValid(Player)) Player->Tags.Remove(EnemyCharacterCapturedTag);
 }
 
 void AEnemyCharacter::ApplyEMP(float StunDuration)

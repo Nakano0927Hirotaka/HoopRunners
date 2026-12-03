@@ -18,9 +18,9 @@
 
 namespace
 {
-	const FName PlayerTag(TEXT("Player"));
-	const FName CapturedTag(TEXT("Captured"));
-	constexpr float MoveRequestInterval = 0.35f;
+	const FName EnemyBasePlayerTag(TEXT("Player"));
+	const FName EnemyBaseCapturedTag(TEXT("Captured"));
+	constexpr float EnemyBaseMoveRequestInterval = 0.35f;
 	constexpr float PatrolArrivalDistance = 100.0f;
 	constexpr float PlayerNoiseNotificationCooldown = 3.0f;
 }
@@ -116,13 +116,13 @@ void AEnemyBaseCharacter::GatherPlayers(TArray<APawn*>& OutPlayers) const
 	}
 	for (TActorIterator<APawn> It(World); It; ++It)
 	{
-		if (It->ActorHasTag(PlayerTag)) OutPlayers.AddUnique(*It);
+		if (It->ActorHasTag(EnemyBasePlayerTag)) OutPlayers.AddUnique(*It);
 	}
 }
 
 bool AEnemyBaseCharacter::IsAvailablePlayer(const APawn* Player) const
 {
-	return IsValid(Player) && Player != this && !Player->ActorHasTag(CapturedTag);
+	return IsValid(Player) && Player != this && !Player->ActorHasTag(EnemyBaseCapturedTag);
 }
 
 APawn* AEnemyBaseCharacter::FindNearestVisiblePlayer(FVector& OutLocation) const
@@ -257,7 +257,7 @@ bool AEnemyBaseCharacter::IsPlayerNoise(const AActor* Noise) const
 	if (PlayerNoiseClass && Noise->IsA(PlayerNoiseClass.Get())) return true;
 	const APawn* SourcePawn = Noise->GetInstigator();
 	if (!SourcePawn) SourcePawn = Cast<APawn>(Noise->GetOwner());
-	return SourcePawn && (SourcePawn->IsPlayerControlled() || SourcePawn->ActorHasTag(PlayerTag));
+	return SourcePawn && (SourcePawn->IsPlayerControlled() || SourcePawn->ActorHasTag(EnemyBasePlayerTag));
 }
 
 void AEnemyBaseCharacter::NotifyPlayerNoiseDetected(AActor* Noise, float CurrentTime)
@@ -419,7 +419,7 @@ void AEnemyBaseCharacter::TickChase(float CurrentTime, float DeltaTime)
 bool AEnemyBaseCharacter::RequestMove(const FVector& Destination, float CurrentTime, bool bForce)
 {
 	if (!bForce && CurrentTime < NextMoveTime) return true;
-	NextMoveTime = CurrentTime + MoveRequestInterval;
+	NextMoveTime = CurrentTime + EnemyBaseMoveRequestInterval;
 	AAIController* LocalController = Cast<AAIController>(GetController());
 	return LocalController && LocalController->MoveToLocation(Destination, PatrolArrivalDistance)
 		!= EPathFollowingRequestResult::Failed;

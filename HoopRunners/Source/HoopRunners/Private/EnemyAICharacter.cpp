@@ -16,8 +16,8 @@
 namespace
 {
 	// プレイヤー判定と移動命令を調整するためのタグ・間隔・しきい値。
-	const FName PlayerTag(TEXT("Player"));
-	constexpr float MoveRequestInterval = 0.35f;
+	const FName EnemyAIPlayerTag(TEXT("Player"));
+	constexpr float EnemyAIMoveRequestInterval = 0.35f;
 	constexpr float FinalTargetMoveThreshold = 100.0f;
 }
 
@@ -194,7 +194,7 @@ void AEnemyAICharacter::GatherPlayerPawns(TArray<APawn*>& OutPlayers) const
 
 	for (TActorIterator<APawn> It(World); It; ++It)
 	{
-		if (It->ActorHasTag(PlayerTag))
+		if (It->ActorHasTag(EnemyAIPlayerTag))
 		{
 			OutPlayers.AddUnique(*It);
 		}
@@ -568,7 +568,7 @@ bool AEnemyAICharacter::RequestMoveToLocation(const FVector& Destination, float 
 	{
 		return true;
 	}
-	NextMoveRequestTime = CurrentTime + MoveRequestInterval;
+	NextMoveRequestTime = CurrentTime + EnemyAIMoveRequestInterval;
 	if (AAIController* AIController = Cast<AAIController>(GetController()))
 	{
 		const EPathFollowingRequestResult::Type Result = AIController->MoveToLocation(
