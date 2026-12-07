@@ -1,14 +1,20 @@
+
 #include "LobbyMode.h"
 #include "MyPlayerController.h"
 #include "GameFramework/PlayerController.h"
 
 ALobbyMode::ALobbyMode()
 {
+    // 使用するPlayerController
     PlayerControllerClass = AMyPlayerController::StaticClass();
+
     // RoomMapではプレイヤーキャラクターを生成しない
     DefaultPawnClass = nullptr;
 }
 
+// --------------------------------------------------
+// 接続前の参加条件チェック
+// --------------------------------------------------
 void ALobbyMode::PreLogin(
     const FString& Options,
     const FString& Address,
@@ -18,6 +24,7 @@ void ALobbyMode::PreLogin(
     // UE標準の接続チェック
     Super::PreLogin(Options, Address, UniqueId, ErrorMessage);
 
+    // 標準チェックに失敗した場合は終了
     if (!ErrorMessage.IsEmpty())
     {
         return;
@@ -30,18 +37,30 @@ void ALobbyMode::PreLogin(
         return;
     }
 
+    // 最大人数を超えている場合は接続拒否
+    if (GetNumPlayers() >= MaxPlayers)
+    {
+        ErrorMessage = TEXT("Room is full.");
+        return;
+    }
+
     UE_LOG(
         LogTemp,
         Warning,
-        TEXT("PreLogin: Connection allowed.")
+        TEXT("PreLogin: Connection allowed. Current=%d/%d"),
+        GetNumPlayers(),
+        MaxPlayers
     );
 }
 
+// --------------------------------------------------
+// プレイヤー参加時
+// --------------------------------------------------
 void ALobbyMode::PostLogin(APlayerController* NewPlayer)
 {
     Super::PostLogin(NewPlayer);
 
-    // サーバー側の参加人数を更新
+    // 現在の参加人数を取得
     CurrentPlayerCount = GetNumPlayers();
 
     UE_LOG(
@@ -51,7 +70,40 @@ void ALobbyMode::PostLogin(APlayerController* NewPlayer)
         CurrentPlayerCount
     );
 
-    // 接続中の全プレイヤーに人数を通知
+    // 全プレイヤーに人数を通知
+    UpdatePlayerCount();
+}
+
+// --------------------------------------------------
+// プレイヤー退出時
+// --------------------------------------------------
+void ALobbyMode::Logout(AController* Exiting)
+{
+    Super::Logout(Exiting);
+
+    // 退出後の実際の参加人数を取得
+    CurrentPlayerCount = GetNumPlayers();
+
+    UE_LOG(
+        LogTemp,
+        Warning,
+        TEXT("Logout: CurrentPlayerCount = %d"),
+        CurrentPlayerCount
+    );
+
+    // 残っているプレイヤーに人数を通知
+    UpdatePlayerCount();
+}
+
+// --------------------------------------------------
+// 全プレイヤーに参加人数を通知
+// --------------------------------------------------
+void ALobbyMode::UpdatePlayerCount()
+{
+    // 現在の参加人数を更新
+    CurrentPlayerCount = GetNumPlayers();
+
+    // 接続中の全プレイヤーに通知
     for (FConstPlayerControllerIterator It =
         GetWorld()->GetPlayerControllerIterator(); It; ++It)
     {
@@ -74,98 +126,140 @@ void ALobbyMode::PostLogin(APlayerController* NewPlayer)
     }
 }
 
-void ALobbyMode::Logout(AController* Exiting)
-{
-    Super::Logout(Exiting);
-
-    CurrentPlayerCount = FMath::Max(0, CurrentPlayerCount - 1);
-
-    UE_LOG(
-        LogTemp,
-        Warning,
-        TEXT("Logout: CurrentPlayerCount = %d"),
-        CurrentPlayerCount
-    );
-
-    for (FConstPlayerControllerIterator It = GetWorld()->GetPlayerControllerIterator(); It; ++It)
-    {
-        AMyPlayerController* PC = Cast<AMyPlayerController>(It->Get());
-        if (PC)
-        {
-            PC->UpdatePlayers(CurrentPlayerCount, MaxPlayers);
-        }
-    }
-}
-
+// --------------------------------------------------
+// ゲーム開始
+// --------------------------------------------------
 void ALobbyMode::StartGame()
 {
+    // サーバー以外からの実行を禁止
     if (!HasAuthority())
     {
-        UE_LOG(LogTemp, Error,
-            TEXT("StartGame: No Authority"));
+        UE_LOG(
+            LogTemp,
+            Error,
+            TEXT("StartGame: No Authority")
+        );
         return;
     }
 
     // すでに開始処理中なら終了
     if (bIsStartingGame)
     {
-        UE_LOG(LogTemp, Warning,
-            TEXT("StartGame: Already starting"));
+        UE_LOG(
+            LogTemp,
+            Warning,
+            TEXT("StartGame: Already starting")
+        );
         return;
     }
 
     UWorld* World = GetWorld();
 
+    // Worldの存在確認
     if (!World)
     {
-        UE_LOG(LogTemp, Error, TEXT("StartGame: World is NULL"));
+        UE_LOG(
+            LogTemp,
+            Error,
+            TEXT("StartGame: World is NULL")
+        );
         return;
     }
 
-    // 人数確認
-    if (CurrentPlayerCount < MaxPlayers)
+    // 現在の参加人数を取得
+    CurrentPlayerCount = GetNumPlayers();
+
+    // 最低人数に達していない場合は開始しない
+    if (CurrentPlayerCount < MinPlayers)
     {
-        UE_LOG(LogTemp, Warning,
-            TEXT("StartGame: Not enough players!"));
+        UE_LOG(
+            LogTemp,
+            Warning,
+            TEXT("StartGame: Not enough players! Current=%d Min=%d"),
+            CurrentPlayerCount,
+            MinPlayers
+        );
+        return;
+    }
+
+    // 最大人数を超えている場合は開始しない
+    if (CurrentPlayerCount > MaxPlayers)
+    {
+        UE_LOG(
+            LogTemp,
+            Error,
+            TEXT("StartGame: Too many players! Current=%d Max=%d"),
+            CurrentPlayerCount,
+            MaxPlayers
+        );
         return;
     }
 
     // マップ名確認
     if (GameMapName.IsEmpty())
     {
-        UE_LOG(LogTemp, Error,
-            TEXT("StartGame: GameMapName is empty"));
+        UE_LOG(
+            LogTemp,
+            Error,
+            TEXT("StartGame: GameMapName is empty")
+        );
         return;
     }
 
-    // ここで初めて参加を禁止
+    // 参加人数をログに表示
+    UE_LOG(
+        LogTemp,
+        Warning,
+        TEXT("StartGame: Starting with %d players."),
+        CurrentPlayerCount
+    );
+
+    // ここで新規参加を禁止
     bIsStartingGame = true;
 
-    const bool bTravelStarted = World->ServerTravel(GameMapName, true);
+    // ゲームマップへ移動
+    const bool bTravelStarted =
+        World->ServerTravel(GameMapName, true);
+
+    UE_LOG(
+        LogTemp,
+        Warning,
+        TEXT("StartGame: ServerTravel returned %d"),
+        bTravelStarted
+    );
 
     // 遷移開始に失敗した場合は再試行可能にする
-    UE_LOG(LogTemp, Warning,
-        TEXT("StartGame: ServerTravel returned %d"),
-        bTravelStarted);
-
     if (!bTravelStarted)
     {
         bIsStartingGame = false;
     }
 }
 
-int32 ALobbyMode::GetCurrentPlayerCount() const
+// --------------------------------------------------
+// 現在の参加人数を取得
+// --------------------------------------------------
+int32 ALobbyMode::GetCurrentPlayerCount()
 {
-    return CurrentPlayerCount;
+    return GetNumPlayers();
 }
 
+// --------------------------------------------------
+// ゲームオーバー通知
+// --------------------------------------------------
 void ALobbyMode::NotifyGameOver()
 {
-    if (!HasAuthority()) return;
-
-    for (FConstPlayerControllerIterator It = GetWorld()->GetPlayerControllerIterator(); It; ++It)
+    if (!HasAuthority())
     {
-        AMyPlayerController* PC = Cast<AMyPlayerController>(It->Get());
+        return;
+    }
+
+    // 全プレイヤーにゲームオーバーを通知
+    for (FConstPlayerControllerIterator It =
+        GetWorld()->GetPlayerControllerIterator(); It; ++It)
+    {
+        AMyPlayerController* PC =
+            Cast<AMyPlayerController>(It->Get());
+
         if (PC)
         {
             PC->ShowGameOver();
@@ -173,13 +267,23 @@ void ALobbyMode::NotifyGameOver()
     }
 }
 
+// --------------------------------------------------
+// ゲームクリア通知
+// --------------------------------------------------
 void ALobbyMode::NotifyGameClear()
 {
-    if (!HasAuthority()) return;
-
-    for (FConstPlayerControllerIterator It = GetWorld()->GetPlayerControllerIterator(); It; ++It)
+    if (!HasAuthority())
     {
-        AMyPlayerController* PC = Cast<AMyPlayerController>(It->Get());
+        return;
+    }
+
+    // 全プレイヤーにゲームクリアを通知
+    for (FConstPlayerControllerIterator It =
+        GetWorld()->GetPlayerControllerIterator(); It; ++It)
+    {
+        AMyPlayerController* PC =
+            Cast<AMyPlayerController>(It->Get());
+
         if (PC)
         {
             PC->ShowGameClear();
