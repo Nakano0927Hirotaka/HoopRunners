@@ -29,19 +29,31 @@ void UInventoryWidget::SetInventoryComponent(UInventoryComponent* InInventory)
 	RefreshInventory();
 }
 
-void UInventoryWidget::SetActionPrompt(bool bVisible, bool bEMPSelected)
+void UInventoryWidget::SetActionPrompt(bool bCanPickup, bool bCanUseItem,
+	EInventoryItemUseType SelectedUseType)
 {
 	// 選択中のアイテムに合わせて案内文と表示状態を設定する。
 	EnsurePickupPrompt();
 	if (ActionPromptText)
 	{
-		ActionPromptText->SetText(FText::FromString(bEMPSelected
-			? TEXT("スペースキーでEMP発動")
-			: TEXT("スペースキーで取得")));
+		FString Prompt;
+		if (bCanPickup) Prompt = TEXT("Eキーで取得");
+		if (bCanUseItem)
+		{
+			const TCHAR* UsePrompt = SelectedUseType == EInventoryItemUseType::EMP
+				? TEXT("スペースキーでEMP発動")
+				: SelectedUseType == EInventoryItemUseType::Decoy
+					? TEXT("スペースキーでデコイ設置") : TEXT("スペースキーで使用");
+			if (!Prompt.IsEmpty()) Prompt += TEXT(" / ");
+			Prompt += UsePrompt;
+		}
+		if (bCanPickup && !bCanUseItem) Prompt = TEXT("E/スペースキーで取得");
+		ActionPromptText->SetText(FText::FromString(Prompt));
 	}
 	if (PickupPromptBackground)
 	{
-		PickupPromptBackground->SetVisibility(bVisible ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Collapsed);
+		PickupPromptBackground->SetVisibility(bCanPickup || bCanUseItem
+			? ESlateVisibility::HitTestInvisible : ESlateVisibility::Collapsed);
 	}
 }
 
@@ -93,6 +105,8 @@ void UInventoryWidget::RefreshInventory()
 	const UInventoryComponent* Source = Inventory.Get();
 	const TArray<FInventoryStack>* Items = Source ? &Source->GetItems() : nullptr;
 	constexpr int32 SlotCount = 3;
+	constexpr float SlotExtent = 150.0f;
+	constexpr float SlotSpacing = 8.0f;
 	for (int32 SlotIndex = 0; SlotIndex < SlotCount; ++SlotIndex)
 	{
 		const FInventoryStack* Stack = Items && Items->IsValidIndex(SlotIndex)
@@ -103,11 +117,11 @@ void UInventoryWidget::RefreshInventory()
 		const bool bSelected = Source && SlotIndex == Source->GetSelectedSlotIndex();
 
 		USizeBox* SlotSize = NewObject<USizeBox>(this);
-		SlotSize->SetWidthOverride(100.0f);
-		SlotSize->SetHeightOverride(100.0f);
+		SlotSize->SetWidthOverride(SlotExtent);
+		SlotSize->SetHeightOverride(SlotExtent);
 
 		UBorder* SlotBorder = NewObject<UBorder>(this);
-		SlotBorder->SetPadding(FMargin(5.0f));
+		SlotBorder->SetPadding(FMargin(8.0f));
 		SlotBorder->SetBrushColor(bSelected
 			? (bOccupied
 				? FLinearColor(0.04f, 0.25f, 0.38f, 1.0f)
@@ -140,7 +154,7 @@ void UInventoryWidget::RefreshInventory()
 		}
 		Quantity->SetColorAndOpacity(FSlateColor(FLinearColor::White));
 		FSlateFontInfo QuantityFont = Quantity->GetFont();
-		QuantityFont.Size = 14;
+		QuantityFont.Size = 20;
 		Quantity->SetFont(QuantityFont);
 		if (UOverlaySlot* QuantitySlot = SlotContents->AddChildToOverlay(Quantity))
 		{
@@ -150,7 +164,7 @@ void UInventoryWidget::RefreshInventory()
 
 		if (UHorizontalBoxSlot* BoxSlot = InventorySlots->AddChildToHorizontalBox(SlotSize))
 		{
-			BoxSlot->SetPadding(FMargin(SlotIndex == 0 ? 0.0f : 6.0f, 0.0f, 0.0f, 0.0f));
+			BoxSlot->SetPadding(FMargin(SlotIndex == 0 ? 0.0f : SlotSpacing, 0.0f, 0.0f, 0.0f));
 		}
 	}
 }

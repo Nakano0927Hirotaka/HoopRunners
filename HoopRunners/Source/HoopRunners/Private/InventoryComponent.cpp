@@ -4,6 +4,7 @@
 #include "InventoryWidget.h"
 #include "EnemyCharacter.h"
 #include "EnemyAICharacter.h"
+#include "DecoyActor.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Components/SphereComponent.h"
@@ -139,7 +140,7 @@ void UInventoryComponent::TickComponent(float DeltaTime, ELevelTick TickType,
 	APlayerController* Controller = GetLocalPlayerController();
 	if (!Controller) return;
 
-	// 取得のSpace押下を離すまで、通信で届いたEMPを自動使用させない。
+	// 押しっぱなしとBlueprint側の入力処理による二重要求を防ぐ。
 	if (!Controller->IsInputKeyDown(EKeys::SpaceBar)) bSpaceActionConsumedUntilRelease = false;
 	if (!Controller->IsInputKeyDown(EKeys::E)) bEActionConsumedUntilRelease = false;
 	if (!Controller->IsInputKeyDown(EKeys::Q)) bQActionConsumedUntilRelease = false;
@@ -160,9 +161,11 @@ void UInventoryComponent::UpdateActionPrompt()
 	if (InventoryWidget)
 	{
 		const bool bCanPickup = FindNearestPickupInInteractionRange() != nullptr;
-		const bool bEMPSelected = IsSelectedEMP();
-		// 取得候補がある間は取得案内を優先し、表示と実際の操作を一致させる。
-		InventoryWidget->SetActionPrompt(bCanPickup || bEMPSelected, !bCanPickup && bEMPSelected);
+		const FInventoryStack* Selected = Items.IsValidIndex(SelectedSlotIndex)
+			? &Items[SelectedSlotIndex] : nullptr;
+		const bool bCanUseItem = Selected && Selected->Item && Selected->Quantity > 0;
+		InventoryWidget->SetActionPrompt(bCanPickup, bCanUseItem,
+			bCanUseItem ? Selected->Item->UseType : EInventoryItemUseType::None);
 	}
 }
 
@@ -189,16 +192,26 @@ AInventoryPickup* UInventoryComponent::FindNearestPickupInInteractionRange() con
 bool UInventoryComponent::TryInteract()
 {
 	APlayerController* Controller = GetLocalPlayerController();
-	// 既存E/SpaceのBlueprintノードとC++入力を同じ入口にまとめる。
+	// 既存BlueprintノードとC++入力を同じ入口にまとめる。
 	return InteractLocally(Controller && (Controller->IsInputKeyDown(EKeys::SpaceBar)
 		|| Controller->WasInputKeyJustPressed(EKeys::SpaceBar)));
 }
 
 bool UInventoryComponent::InteractLocally(bool bSpaceAction)
 {
+	if (bSpaceAction)
+	{
+		if (IsSelectedEMP()) return UseSelectedEMP();
+		if (IsSelectedDecoy()) return SubmitAction(EInventoryNetworkAction::Decoy);
+		if (Items.IsValidIndex(SelectedSlotIndex) && Items[SelectedSlotIndex].Item
+			&& Items[SelectedSlotIndex].Quantity > 0)
+		{
+			return SubmitAction(EInventoryNetworkAction::Consume);
+		}
+	}
+	// Eは取得専用。選択枠が空のSpaceでも従来どおり取得できる。
 	if (AInventoryPickup* Pickup = FindNearestPickupInInteractionRange()) return RequestPickup(Pickup);
-	if (bSpaceAction) return IsSelectedEMP() && UseSelectedEMP();
-	return !IsSelectedEMP() && SubmitAction(EInventoryNetworkAction::Consume);
+	return false;
 }
 
 bool UInventoryComponent::RequestPickup(AInventoryPickup* Pickup)
@@ -275,7 +288,28 @@ bool UInventoryComponent::PerformAction(EInventoryNetworkAction Action, AInvento
 	if (Action == EInventoryNetworkAction::Drop) return DropItemAt(ItemIndex);
 	if (Action == EInventoryNetworkAction::Consume)
 	{
-		return Items[ItemIndex].Item->UseType != EInventoryItemUseType::EMP && ConsumeItemAt(ItemIndex);
+		const EInventoryItemUseType UseType = Items[ItemIndex].Item->UseType;
+		return UseType != EInventoryItemUseType::EMP && UseType != EInventoryItemUseType::Decoy
+			&& ConsumeItemAt(ItemIndex);
+	}
+	if (Action == EInventoryNetworkAction::Decoy
+		&& Items[ItemIndex].Item->UseType == EInventoryItemUseType::Decoy)
+	{
+		float HalfHeight = 0.0f;
+		if (const UCapsuleComponent* Capsule = Owner->FindComponentByClass<UCapsuleComponent>())
+		{
+			HalfHeight = Capsule->GetScaledCapsuleHalfHeight();
+		}
+		const FVector Feet = Owner->GetActorLocation() - FVector(0.0f, 0.0f, HalfHeight);
+		FCollisionQueryParams Params(SCENE_QUERY_STAT(PlaceDecoy), false, Owner);
+		FHitResult FloorHit;
+		const bool bFloorFound = World->LineTraceSingleByChannel(FloorHit,
+			Feet + FVector(0.0f, 0.0f, 30.0f), Feet - FVector(0.0f, 0.0f, 100.0f),
+			ECC_Visibility, Params);
+		const FVector PlaceLocation = bFloorFound ? FloorHit.ImpactPoint : Feet;
+		const FTransform Transform(FRotator::ZeroRotator, PlaceLocation);
+		ADecoyActor* Decoy = World->SpawnActor<ADecoyActor>(ADecoyActor::StaticClass(), Transform);
+		return IsValid(Decoy) && ConsumeItemAt(ItemIndex);
 	}
 	if (Action == EInventoryNetworkAction::EMP && Items[ItemIndex].Item->UseType == EInventoryItemUseType::EMP)
 	{
@@ -283,11 +317,11 @@ bool UInventoryComponent::PerformAction(EInventoryNetworkAction Action, AInvento
 		if (!ConsumeItemAt(ItemIndex)) return false;
 		for (TActorIterator<AEnemyCharacter> It(World); It; ++It)
 		{
-			if (IsValid(*It)) It->ApplyEMP(4.0f);
+			if (IsValid(*It)) It->ApplyEMP(5.0f);
 		}
 		for (TActorIterator<AEnemyAICharacter> It(World); It; ++It)
 		{
-			if (IsValid(*It)) It->ApplyEMPStun(4.0f);
+			if (IsValid(*It)) It->ApplyEMPStun(5.0f);
 		}
 		return true;
 	}
@@ -304,6 +338,13 @@ bool UInventoryComponent::IsSelectedEMP() const
 bool UInventoryComponent::UseSelectedEMP()
 {
 	return IsSelectedEMP() && SubmitAction(EInventoryNetworkAction::EMP);
+}
+
+bool UInventoryComponent::IsSelectedDecoy() const
+{
+	return Items.IsValidIndex(SelectedSlotIndex) && Items[SelectedSlotIndex].Item
+		&& Items[SelectedSlotIndex].Item->UseType == EInventoryItemUseType::Decoy
+		&& Items[SelectedSlotIndex].Quantity > 0;
 }
 
 bool UInventoryComponent::ConsumeItemAt(int32 ItemIndex)

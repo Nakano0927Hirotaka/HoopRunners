@@ -12,7 +12,8 @@ UENUM(BlueprintType)
 enum class EInventoryItemUseType : uint8
 {
 	None, // 直接使用効果を持たないアイテム
-	EMP // 全敵をスタンさせるEMP
+	EMP, // 全敵をスタンさせるEMP
+	Decoy // 足元に設置して敵を引きつけるデコイ
 };
 
 // 表示名、アイコン、使用効果をまとめたアイテム定義。

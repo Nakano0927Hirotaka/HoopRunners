@@ -99,6 +99,7 @@ struct Z_Construct_UEnum_HoopRunners_EInventoryNetworkAction_Statics
 		{ "Comment", "// \xe5\x8f\x96\xe5\xbe\x97\xe8\xa6\x81\xe6\xb1\x82\xe3\x81\x8c\xe5\xa4\xb1\xe6\x95\x97\xe3\x81\x97\xe3\x81\xa6\xe3\x82\x82\xe3\x80\x81\xe5\x90\x8c\xe3\x81\x98\xe8\xa6\x81\xe6\xb1\x82\xe3\x82\x92\xe4\xbd\xbf\xe7\x94\xa8\xe6\x93\x8d\xe4\xbd\x9c\xe3\x81\xb8\xe5\x88\x87\xe3\x82\x8a\xe6\x9b\xbf\xe3\x81\x88\xe3\x81\xaa\xe3\x81\x84\xe3\x80\x82\n" },
 #endif
 		{ "Consume.Name", "EInventoryNetworkAction::Consume" },
+		{ "Decoy.Name", "EInventoryNetworkAction::Decoy" },
 		{ "Drop.Name", "EInventoryNetworkAction::Drop" },
 		{ "EMP.Name", "EInventoryNetworkAction::EMP" },
 		{ "ModuleRelativePath", "Public/InventoryComponent.h" },
@@ -112,6 +113,7 @@ struct Z_Construct_UEnum_HoopRunners_EInventoryNetworkAction_Statics
 		{ "EInventoryNetworkAction::Pickup", (int64)EInventoryNetworkAction::Pickup },
 		{ "EInventoryNetworkAction::Consume", (int64)EInventoryNetworkAction::Consume },
 		{ "EInventoryNetworkAction::EMP", (int64)EInventoryNetworkAction::EMP },
+		{ "EInventoryNetworkAction::Decoy", (int64)EInventoryNetworkAction::Decoy },
 		{ "EInventoryNetworkAction::Drop", (int64)EInventoryNetworkAction::Drop },
 	};
 	static const UECodeGen_Private::FEnumParams EnumParams;
@@ -446,7 +448,7 @@ struct Z_Construct_UFunction_UInventoryComponent_ServerPerformAction_Statics
 	static const UECodeGen_Private::FFunctionParams FuncParams;
 };
 const UECodeGen_Private::FBytePropertyParams Z_Construct_UFunction_UInventoryComponent_ServerPerformAction_Statics::NewProp_Action_Underlying = { "UnderlyingType", nullptr, (EPropertyFlags)0x0000000000000000, UECodeGen_Private::EPropertyGenFlags::Byte, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, 0, nullptr, METADATA_PARAMS(0, nullptr) };
-const UECodeGen_Private::FEnumPropertyParams Z_Construct_UFunction_UInventoryComponent_ServerPerformAction_Statics::NewProp_Action = { "Action", nullptr, (EPropertyFlags)0x0010000000000080, UECodeGen_Private::EPropertyGenFlags::Enum, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(InventoryComponent_eventServerPerformAction_Parms, Action), Z_Construct_UEnum_HoopRunners_EInventoryNetworkAction, METADATA_PARAMS(0, nullptr) }; // 4052412824
+const UECodeGen_Private::FEnumPropertyParams Z_Construct_UFunction_UInventoryComponent_ServerPerformAction_Statics::NewProp_Action = { "Action", nullptr, (EPropertyFlags)0x0010000000000080, UECodeGen_Private::EPropertyGenFlags::Enum, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(InventoryComponent_eventServerPerformAction_Parms, Action), Z_Construct_UEnum_HoopRunners_EInventoryNetworkAction, METADATA_PARAMS(0, nullptr) }; // 1462463367
 const UECodeGen_Private::FObjectPropertyParams Z_Construct_UFunction_UInventoryComponent_ServerPerformAction_Statics::NewProp_Pickup = { "Pickup", nullptr, (EPropertyFlags)0x0010000000000080, UECodeGen_Private::EPropertyGenFlags::Object, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(InventoryComponent_eventServerPerformAction_Parms, Pickup), Z_Construct_UClass_AInventoryPickup_NoRegister, METADATA_PARAMS(0, nullptr) };
 const UECodeGen_Private::FStructPropertyParams Z_Construct_UFunction_UInventoryComponent_ServerPerformAction_Statics::NewProp_InstanceId = { "InstanceId", nullptr, (EPropertyFlags)0x0010000000000080, UECodeGen_Private::EPropertyGenFlags::Struct, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(InventoryComponent_eventServerPerformAction_Parms, InstanceId), Z_Construct_UScriptStruct_FGuid, METADATA_PARAMS(0, nullptr) };
 const UECodeGen_Private::FIntPropertyParams Z_Construct_UFunction_UInventoryComponent_ServerPerformAction_Statics::NewProp_ExpectedQuantity = { "ExpectedQuantity", nullptr, (EPropertyFlags)0x0010000000000080, UECodeGen_Private::EPropertyGenFlags::Int, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(InventoryComponent_eventServerPerformAction_Parms, ExpectedQuantity), METADATA_PARAMS(0, nullptr) };
@@ -493,11 +495,11 @@ struct Z_Construct_UFunction_UInventoryComponent_TryInteract_Statics
 	static constexpr UECodeGen_Private::FMetaDataPairParam Function_MetaDataParams[] = {
 		{ "Category", "Inventory" },
 #if !UE_BUILD_SHIPPING
-		{ "Comment", "// E\xe3\x81\xaf\xe5\x8f\x96\xe5\xbe\x97\xef\xbc\x8f\xe9\x80\x9a\xe5\xb8\xb8\xe4\xbd\xbf\xe7\x94\xa8\xe3\x80\x81Space\xe3\x81\xaf\xe5\x8f\x96\xe5\xbe\x97\xef\xbc\x8f""EMP\xe4\xbd\xbf\xe7\x94\xa8\xe3\x80\x82\n// \xe3\x82\xaf\xe3\x83\xa9\xe3\x82\xa4\xe3\x82\xa2\xe3\x83\xb3\xe3\x83\x88\xe3\x81\xaetrue\xe3\x81\xaf\xe8\xa6\x81\xe6\xb1\x82\xe9\x80\x81\xe4\xbf\xa1\xe3\x82\x92\xe8\xa1\xa8\xe3\x81\x99\xe3\x80\x82\xe7\xa2\xba\xe5\xae\x9a\xe7\xb5\x90\xe6\x9e\x9c\xe3\x81\xafOnInventoryChanged\xe3\x81\xa7\xe9\x80\x9a\xe7\x9f\xa5\xe3\x81\x99\xe3\x82\x8b\xe3\x80\x82\n" },
+		{ "Comment", "// Space\xe3\x81\xaf\xe9\x81\xb8\xe6\x8a\x9e\xe3\x82\xa2\xe3\x82\xa4\xe3\x83\x86\xe3\x83\xa0\xe3\x81\xae\xe4\xbd\xbf\xe7\x94\xa8\xef\xbc\x88\xe7\xa9\xba\xe6\x9e\xa0\xe3\x81\xaa\xe3\x82\x89\xe5\x8f\x96\xe5\xbe\x97\xef\xbc\x89\xe3\x80\x81""E\xe3\x81\xaf\xe5\x8f\x96\xe5\xbe\x97\xe3\x80\x82\n// \xe3\x82\xaf\xe3\x83\xa9\xe3\x82\xa4\xe3\x82\xa2\xe3\x83\xb3\xe3\x83\x88\xe3\x81\xaetrue\xe3\x81\xaf\xe8\xa6\x81\xe6\xb1\x82\xe9\x80\x81\xe4\xbf\xa1\xe3\x82\x92\xe8\xa1\xa8\xe3\x81\x99\xe3\x80\x82\xe7\xa2\xba\xe5\xae\x9a\xe7\xb5\x90\xe6\x9e\x9c\xe3\x81\xafOnInventoryChanged\xe3\x81\xa7\xe9\x80\x9a\xe7\x9f\xa5\xe3\x81\x99\xe3\x82\x8b\xe3\x80\x82\n" },
 #endif
 		{ "ModuleRelativePath", "Public/InventoryComponent.h" },
 #if !UE_BUILD_SHIPPING
-		{ "ToolTip", "E\xe3\x81\xaf\xe5\x8f\x96\xe5\xbe\x97\xef\xbc\x8f\xe9\x80\x9a\xe5\xb8\xb8\xe4\xbd\xbf\xe7\x94\xa8\xe3\x80\x81Space\xe3\x81\xaf\xe5\x8f\x96\xe5\xbe\x97\xef\xbc\x8f""EMP\xe4\xbd\xbf\xe7\x94\xa8\xe3\x80\x82\n\xe3\x82\xaf\xe3\x83\xa9\xe3\x82\xa4\xe3\x82\xa2\xe3\x83\xb3\xe3\x83\x88\xe3\x81\xaetrue\xe3\x81\xaf\xe8\xa6\x81\xe6\xb1\x82\xe9\x80\x81\xe4\xbf\xa1\xe3\x82\x92\xe8\xa1\xa8\xe3\x81\x99\xe3\x80\x82\xe7\xa2\xba\xe5\xae\x9a\xe7\xb5\x90\xe6\x9e\x9c\xe3\x81\xafOnInventoryChanged\xe3\x81\xa7\xe9\x80\x9a\xe7\x9f\xa5\xe3\x81\x99\xe3\x82\x8b\xe3\x80\x82" },
+		{ "ToolTip", "Space\xe3\x81\xaf\xe9\x81\xb8\xe6\x8a\x9e\xe3\x82\xa2\xe3\x82\xa4\xe3\x83\x86\xe3\x83\xa0\xe3\x81\xae\xe4\xbd\xbf\xe7\x94\xa8\xef\xbc\x88\xe7\xa9\xba\xe6\x9e\xa0\xe3\x81\xaa\xe3\x82\x89\xe5\x8f\x96\xe5\xbe\x97\xef\xbc\x89\xe3\x80\x81""E\xe3\x81\xaf\xe5\x8f\x96\xe5\xbe\x97\xe3\x80\x82\n\xe3\x82\xaf\xe3\x83\xa9\xe3\x82\xa4\xe3\x82\xa2\xe3\x83\xb3\xe3\x83\x88\xe3\x81\xaetrue\xe3\x81\xaf\xe8\xa6\x81\xe6\xb1\x82\xe9\x80\x81\xe4\xbf\xa1\xe3\x82\x92\xe8\xa1\xa8\xe3\x81\x99\xe3\x80\x82\xe7\xa2\xba\xe5\xae\x9a\xe7\xb5\x90\xe6\x9e\x9c\xe3\x81\xafOnInventoryChanged\xe3\x81\xa7\xe9\x80\x9a\xe7\x9f\xa5\xe3\x81\x99\xe3\x82\x8b\xe3\x80\x82" },
 #endif
 	};
 #endif // WITH_METADATA
@@ -641,8 +643,8 @@ struct Z_Construct_UClass_UInventoryComponent_Statics
 		{ &Z_Construct_UFunction_UInventoryComponent_GetItems, "GetItems" }, // 3588056642
 		{ &Z_Construct_UFunction_UInventoryComponent_GetSelectedSlotIndex, "GetSelectedSlotIndex" }, // 3998252049
 		{ &Z_Construct_UFunction_UInventoryComponent_OnRep_Items, "OnRep_Items" }, // 224766609
-		{ &Z_Construct_UFunction_UInventoryComponent_ServerPerformAction, "ServerPerformAction" }, // 2659516747
-		{ &Z_Construct_UFunction_UInventoryComponent_TryInteract, "TryInteract" }, // 587635805
+		{ &Z_Construct_UFunction_UInventoryComponent_ServerPerformAction, "ServerPerformAction" }, // 3292310112
+		{ &Z_Construct_UFunction_UInventoryComponent_TryInteract, "TryInteract" }, // 50949675
 	};
 	static_assert(UE_ARRAY_COUNT(FuncInfo) < 2048);
 	static constexpr FCppClassTypeInfoStatic StaticCppClassTypeInfo = {
@@ -705,19 +707,19 @@ UInventoryComponent::~UInventoryComponent() {}
 // ********** End Class UInventoryComponent ********************************************************
 
 // ********** Begin Registration *******************************************************************
-struct Z_CompiledInDeferFile_FID_Users_ydauser01_Documents__git_HoopRunner_HoopRunners_Source_HoopRunners_Public_InventoryComponent_h__Script_HoopRunners_Statics
+struct Z_CompiledInDeferFile_FID_Users_ydauser01_Documents__git_HoopRunners_Source_HoopRunners_Public_InventoryComponent_h__Script_HoopRunners_Statics
 {
 	static constexpr FEnumRegisterCompiledInInfo EnumInfo[] = {
-		{ EInventoryNetworkAction_StaticEnum, TEXT("EInventoryNetworkAction"), &Z_Registration_Info_UEnum_EInventoryNetworkAction, CONSTRUCT_RELOAD_VERSION_INFO(FEnumReloadVersionInfo, 4052412824U) },
+		{ EInventoryNetworkAction_StaticEnum, TEXT("EInventoryNetworkAction"), &Z_Registration_Info_UEnum_EInventoryNetworkAction, CONSTRUCT_RELOAD_VERSION_INFO(FEnumReloadVersionInfo, 1462463367U) },
 	};
 	static constexpr FClassRegisterCompiledInInfo ClassInfo[] = {
-		{ Z_Construct_UClass_UInventoryComponent, UInventoryComponent::StaticClass, TEXT("UInventoryComponent"), &Z_Registration_Info_UClass_UInventoryComponent, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(UInventoryComponent), 2990838576U) },
+		{ Z_Construct_UClass_UInventoryComponent, UInventoryComponent::StaticClass, TEXT("UInventoryComponent"), &Z_Registration_Info_UClass_UInventoryComponent, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(UInventoryComponent), 633823281U) },
 	};
 };
-static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_Users_ydauser01_Documents__git_HoopRunner_HoopRunners_Source_HoopRunners_Public_InventoryComponent_h__Script_HoopRunners_1760064969(TEXT("/Script/HoopRunners"),
-	Z_CompiledInDeferFile_FID_Users_ydauser01_Documents__git_HoopRunner_HoopRunners_Source_HoopRunners_Public_InventoryComponent_h__Script_HoopRunners_Statics::ClassInfo, UE_ARRAY_COUNT(Z_CompiledInDeferFile_FID_Users_ydauser01_Documents__git_HoopRunner_HoopRunners_Source_HoopRunners_Public_InventoryComponent_h__Script_HoopRunners_Statics::ClassInfo),
+static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_Users_ydauser01_Documents__git_HoopRunners_Source_HoopRunners_Public_InventoryComponent_h__Script_HoopRunners_1146065660(TEXT("/Script/HoopRunners"),
+	Z_CompiledInDeferFile_FID_Users_ydauser01_Documents__git_HoopRunners_Source_HoopRunners_Public_InventoryComponent_h__Script_HoopRunners_Statics::ClassInfo, UE_ARRAY_COUNT(Z_CompiledInDeferFile_FID_Users_ydauser01_Documents__git_HoopRunners_Source_HoopRunners_Public_InventoryComponent_h__Script_HoopRunners_Statics::ClassInfo),
 	nullptr, 0,
-	Z_CompiledInDeferFile_FID_Users_ydauser01_Documents__git_HoopRunner_HoopRunners_Source_HoopRunners_Public_InventoryComponent_h__Script_HoopRunners_Statics::EnumInfo, UE_ARRAY_COUNT(Z_CompiledInDeferFile_FID_Users_ydauser01_Documents__git_HoopRunner_HoopRunners_Source_HoopRunners_Public_InventoryComponent_h__Script_HoopRunners_Statics::EnumInfo));
+	Z_CompiledInDeferFile_FID_Users_ydauser01_Documents__git_HoopRunners_Source_HoopRunners_Public_InventoryComponent_h__Script_HoopRunners_Statics::EnumInfo, UE_ARRAY_COUNT(Z_CompiledInDeferFile_FID_Users_ydauser01_Documents__git_HoopRunners_Source_HoopRunners_Public_InventoryComponent_h__Script_HoopRunners_Statics::EnumInfo));
 // ********** End Registration *********************************************************************
 
 PRAGMA_ENABLE_DEPRECATION_WARNINGS
