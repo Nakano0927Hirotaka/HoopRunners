@@ -1,4 +1,3 @@
-
 #include "LobbyMode.h"
 #include "MyPlayerController.h"
 #include "GameFramework/PlayerController.h"
@@ -34,24 +33,28 @@ void ALobbyMode::PreLogin(
     if (bIsStartingGame)
     {
         ErrorMessage = TEXT("Game already started.");
+        UE_LOG(LogTemp, Warning, TEXT("PreLogin: Game already started."));
         return;
     }
 
-    // 最大人数を超えている場合は接続拒否
-    if (GetNumPlayers() >= MaxPlayers)
+    // 現在の参加人数を取得
+    const int32 PlayerCount = GetNumPlayers();
+
+    // 最大人数に達している場合は接続拒否
+    if (PlayerCount >= MaxPlayers)
     {
         ErrorMessage = TEXT("Room is full.");
+        UE_LOG(
+            LogTemp,
+            Warning,
+            TEXT("PreLogin: Room is full. Current=%d Max=%d"),
+            GetNumPlayers(),
+            MaxPlayers
+        );
         return;
     }
-
-    UE_LOG(
-        LogTemp,
-        Warning,
-        TEXT("PreLogin: Connection allowed. Current=%d/%d"),
-        GetNumPlayers(),
-        MaxPlayers
-    );
 }
+
 
 // --------------------------------------------------
 // プレイヤー参加時
@@ -281,8 +284,7 @@ void ALobbyMode::NotifyGameClear()
     for (FConstPlayerControllerIterator It =
         GetWorld()->GetPlayerControllerIterator(); It; ++It)
     {
-        AMyPlayerController* PC =
-            Cast<AMyPlayerController>(It->Get());
+        AMyPlayerController* PC = Cast<AMyPlayerController>(It->Get());
 
         if (PC)
         {
