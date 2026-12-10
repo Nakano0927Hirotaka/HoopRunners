@@ -66,7 +66,7 @@ void AMyCharacter::SetupPlayerInputComponent(
             this,
             &AMyCharacter::Look);
 
-        EnhancedInput->BindAction(
+        /*EnhancedInput->BindAction(
             JumpAction,
             ETriggerEvent::Started,
             this,
@@ -76,7 +76,7 @@ void AMyCharacter::SetupPlayerInputComponent(
             JumpAction,
             ETriggerEvent::Completed,
             this,
-            &ACharacter::StopJumping);
+            &ACharacter::StopJumping);*/
     }
 }
 

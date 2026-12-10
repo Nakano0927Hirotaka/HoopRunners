@@ -21615,3 +21615,1347 @@ LogConfig: Set CVar [[r.VRS.ContrastAdaptiveShading:1]]
 [2026.12.10-04.49.10:612][805]LogAudioMixer: Display: FMixerPlatformXAudio2::StopAudioStream() called. InstanceID=7, StreamState=2
 [2026.12.10-04.49.10:622][805]LogUObjectHash: Compacting FUObjectHashTables data took   1.13ms
 [2026.12.10-04.49.10:667][806]LogPlayLevel: Display: Destroying online subsystem :Context_13
+[2026.12.10-04.53.47:798][122]LogEOSSDK: LogEOS: Updating Product SDK Config, Time: 1657.737427
+[2026.12.10-04.53.48:796][125]LogEOSSDK: LogEOS: SDK Config Product Update Request Completed - No Change
+[2026.12.10-04.53.48:796][125]LogEOSSDK: LogEOS: ScheduleNextSDKConfigDataUpdate - Time: 1658.402588, Update Interval: 345.869324
+[2026.12.10-05.00.18:277][582]LogEOSSDK: LogEOS: Updating Product SDK Config, Time: 2048.216797
+[2026.12.10-05.00.18:528][597]LogEOSSDK: LogEOS: SDK Config Product Update Request Completed - No Change
+[2026.12.10-05.00.18:528][597]LogEOSSDK: LogEOS: ScheduleNextSDKConfigDataUpdate - Time: 2048.454102, Update Interval: 313.196808
+[2026.12.10-05.00.18:922][619]Candidate modules for hot reload:
+[2026.12.10-05.00.18:922][619]  HoopRunners
+[2026.12.10-05.00.18:938][619]Launching UnrealBuildTool... [C:/Program Files/Epic Games/UE_5.6/Engine/Build/BatchFiles/Build.bat  -ModuleWithSuffix=HoopRunners,1201 HoopRunnersEditor Win64 Development -Project="C:/Users/ydauser01/Documents/_git/HoopRun/HoopRunners/HoopRunners.uproject" "C:/Users/ydauser01/Documents/_git/HoopRun/HoopRunners/HoopRunners.uproject"  -IgnoreJunk]
+[2026.12.10-05.00.18:950][619]Warning: Starting HotReload took  0.0s.
+[2026.12.10-05.01.00:212][778]CompilerResultsLog: Using bundled DotNet SDK version: 8.0.300 win-x64
+[2026.12.10-05.01.00:214][778]CompilerResultsLog: Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" -ModuleWithSuffix=HoopRunners,1201 HoopRunnersEditor Win64 Development -Project="C:/Users/ydauser01/Documents/_git/HoopRun/HoopRunners/HoopRunners.uproject" "C:/Users/ydauser01/Documents/_git/HoopRun/HoopRunners/HoopRunners.uproject"  -IgnoreJunk
+[2026.12.10-05.01.00:214][778]CompilerResultsLog: Log file: C:\Users\ydauser01\AppData\Local\UnrealBuildTool\Log.txt
+[2026.12.10-05.01.00:214][778]CompilerResultsLog: Using 'git status' to determine working set for adaptive non-unity build (C:\Users\ydauser01\Documents\_git\HoopRun).
+[2026.12.10-05.01.00:214][778]CompilerResultsLog: Creating makefile for HoopRunnersEditor (command line arguments changed)
+[2026.12.10-05.01.00:214][778]CompilerResultsLog: Building HoopRunnersEditor...
+[2026.12.10-05.01.00:214][778]CompilerResultsLog: Using Visual Studio 2022 14.38.33145 toolchain (C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.38.33130) and Windows 10.0.22621.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+[2026.12.10-05.01.00:214][778]CompilerResultsLog: [Upgrade]
+[2026.12.10-05.01.00:214][778]CompilerResultsLog: [Upgrade] Using backward-compatible include order. The latest version of UE has changed the order of includes, which may require code changes. The current setting is:
+[2026.12.10-05.01.00:214][778]CompilerResultsLog: [Upgrade]     IncludeOrderVersion = EngineIncludeOrderVersion.Unreal5_3
+[2026.12.10-05.01.00:214][778]CompilerResultsLog: [Upgrade] Suppress this message by setting 'IncludeOrderVersion = EngineIncludeOrderVersion.Unreal5_6;' in HoopRunnersEditor.Target.cs.
+[2026.12.10-05.01.00:214][778]CompilerResultsLog: [Upgrade] Alternatively you can set this to 'EngineIncludeOrderVersion.Latest' to always use the latest include order. This will potentially cause compile errors when integrating new versions of the engine.
+[2026.12.10-05.01.00:214][778]CompilerResultsLog: [Upgrade]
+[2026.12.10-05.01.00:214][778]CompilerResultsLog: [Adaptive Build] Excluded from HoopRunners unity file: MyCharacter.cpp
+[2026.12.10-05.01.00:214][778]CompilerResultsLog: Determining max actions to execute in parallel (10 physical cores, 16 logical cores)
+[2026.12.10-05.01.00:214][778]CompilerResultsLog:   Executing up to 10 processes, one per physical core
+[2026.12.10-05.01.00:214][778]CompilerResultsLog:   Requested 1.5 GB memory per action, 7.93 GB available: limiting max parallel actions to 5
+[2026.12.10-05.01.00:214][778]CompilerResultsLog: Using Unreal Build Accelerator local executor to run 5 action(s)
+[2026.12.10-05.01.00:214][778]CompilerResultsLog:   Storage capacity 40Gb
+[2026.12.10-05.01.00:214][778]CompilerResultsLog: ---- Starting trace: 261210_140040 ----
+[2026.12.10-05.01.00:214][778]CompilerResultsLog: UbaServer - Listening on 0.0.0.0:1345
+[2026.12.10-05.01.00:214][778]CompilerResultsLog: ------ Building 5 action(s) started ------
+[2026.12.10-05.01.00:214][778]CompilerResultsLog: [1/5] Compile [x64] MyCharacter.cpp
+[2026.12.10-05.01.00:214][778]CompilerResultsLog: [2/5] Compile [x64] Module.HoopRunners.cpp
+[2026.12.10-05.01.00:214][778]CompilerResultsLog: [3/5] Link [x64] UnrealEditor-HoopRunners-1201.lib
+[2026.12.10-05.01.00:214][778]CompilerResultsLog:    ???C?u???? C:/Users/ydauser01/Documents/_git/HoopRun/HoopRunners/Intermediate/Build/Win64/x64/UnrealEditor/Development/HoopRunners/UnrealEditor-HoopRunners-1201.lib ?ƃI?u?W?F?N?g C:/Users/ydauser01/Documents/_git/HoopRun/HoopRunners/Intermediate/Build/Win64/x64/UnrealEditor/Development/HoopRunners/UnrealEditor-HoopRunners-1201.exp ??????
+[2026.12.10-05.01.00:214][778]CompilerResultsLog: [4/5] Link [x64] UnrealEditor-HoopRunners-1201.dll
+[2026.12.10-05.01.00:214][778]CompilerResultsLog: [5/5] WriteMetadata HoopRunnersEditor.target (UBA disabled)
+[2026.12.10-05.01.00:214][778]CompilerResultsLog: Trace written to file C:/Users/ydauser01/AppData/Local/UnrealBuildTool/Log.uba with size 4.9kb
+[2026.12.10-05.01.00:214][778]CompilerResultsLog: Total time in Unreal Build Accelerator local executor: 19.79 seconds
+[2026.12.10-05.01.00:214][778]CompilerResultsLog: 
+[2026.12.10-05.01.00:214][778]CompilerResultsLog: Result: Succeeded
+[2026.12.10-05.01.00:214][778]CompilerResultsLog: Total execution time: 40.79 seconds
+[2026.12.10-05.01.00:214][778]LogMainFrame: MainFrame: Module compiling took 41.297 seconds
+[2026.12.10-05.01.00:245][778]LogUObjectHash: Compacting FUObjectHashTables data took   1.95ms
+[2026.12.10-05.01.00:580][778]LogUObjectHash: Compacting FUObjectHashTables data took   1.10ms
+[2026.12.10-05.01.00:609][778]Display: HotReload took 41.7s.
+[2026.12.10-05.01.00:609][778]Display: Reload/Re-instancing Complete: 1 package changed, 17 classes unchanged, 5 enums unchanged, 2 scriptstructs unchanged, 55 functions remapped, 2 scriptstructs remapped
+[2026.12.10-05.01.02:189][805]LogDebuggerCommands: Repeating last play command: 新規エディタウィンドウ (PIE)
+[2026.12.10-05.01.02:224][805]LogContentBundle: [Lvl_Hoshino(エディタ)] Generating Streaming for 0 Content Bundles.
+[2026.12.10-05.01.02:224][805]LogWorldPartition: Display: GenerateStreaming for 'Lvl_Hoshino' started...
+[2026.12.10-05.01.02:224][805]LogWorldPartition: Display: GenerateStreaming for 'Lvl_Hoshino' took 1.164 ms (total: 10.297 ms)
+[2026.12.10-05.01.02:467][805]LogSlate: Warning: Could not find Glyph Index 0 with codepoint U+183, getting last resort font data ../../../Engine/Content/Slate/Fonts/DroidSansFallback.ttf
+[2026.12.10-05.01.02:469][805]LogPlayLevel: PlayLevel: No blueprints needed recompiling
+[2026.12.10-05.01.02:469][805]LogPlayLevel: Creating play world package: /Game/FirstPerson/UEDPIE_0_Lvl_Hoshino
+[2026.12.10-05.01.02:486][805]LogWorldPartition: Display: UWorldPartition::PostDuplicatePIE started...
+[2026.12.10-05.01.02:488][805]LogWorldPartition: Display: UWorldPartition::PostDuplicatePIE took 2.365 ms (total: 18.422 ms)
+[2026.12.10-05.01.02:488][805]LogPlayLevel: PIE: StaticDuplicateObject took: (0.019146s)
+[2026.12.10-05.01.02:488][805]LogPlayLevel: PIE: Created PIE world by copying editor world from /Game/FirstPerson/Lvl_Hoshino.Lvl_Hoshino to /Game/FirstPerson/UEDPIE_0_Lvl_Hoshino.Lvl_Hoshino (0.019184s)
+[2026.12.10-05.01.02:569][805]LogUObjectHash: Compacting FUObjectHashTables data took   1.83ms
+[2026.12.10-05.01.02:571][805]LogChaosDD: Creating Chaos Debug Draw Scene for world Lvl_Hoshino
+[2026.12.10-05.01.02:572][805]LogWorldPartition: ULevel::OnLevelLoaded(Lvl_Hoshino)(bIsOwningWorldGameWorld=1, bIsOwningWorldPartitioned=1, InitializeForMainWorld=1, InitializeForEditor=0, InitializeForGame=1)
+[2026.12.10-05.01.02:572][805]LogWorldPartition: Display: WorldPartition initialize started...
+[2026.12.10-05.01.02:572][805]LogWorldPartition: UWorldPartition::Initialize : World = /Game/FirstPerson/UEDPIE_0_Lvl_Hoshino.Lvl_Hoshino, World Type = PIE, IsMainWorldPartition = 1, Location = V(0), Rotation = R(0), IsEditor = 0, IsGame = 0, IsPIEWorldTravel = 0, IsCooking = 0
+[2026.12.10-05.01.02:572][805]LogWorldPartition: UWorldPartition::Initialize Context : World NetMode = Listen Server, IsServer = 1, IsDedicatedServer = 0, IsServerStreamingEnabled = 0, IsServerStreamingOutEnabled = 0, IsUsingMakingVisibleTransaction = 0, IsUsingMakingInvisibleTransaction = 0
+[2026.12.10-05.01.02:576][805]LogWorldPartition: Display: WorldPartition initialize took 2.978 ms (total: 582.125 ms)
+[2026.12.10-05.01.02:576][805]LogPlayLevel: PIE: World Init took: (0.004962s)
+[2026.12.10-05.01.02:577][805]LogAudio: Display: Creating Audio Device:                 Id: 8, Scope: Unique, Realtime: True
+[2026.12.10-05.01.02:577][805]LogAudioMixer: Display: Audio Mixer Platform Settings:
+[2026.12.10-05.01.02:577][805]LogAudioMixer: Display: 	Sample Rate:						  48000
+[2026.12.10-05.01.02:577][805]LogAudioMixer: Display: 	Callback Buffer Frame Size Requested: 1024
+[2026.12.10-05.01.02:577][805]LogAudioMixer: Display: 	Callback Buffer Frame Size To Use:	  1024
+[2026.12.10-05.01.02:577][805]LogAudioMixer: Display: 	Number of buffers to queue:			  1
+[2026.12.10-05.01.02:577][805]LogAudioMixer: Display: 	Max Channels (voices):				  32
+[2026.12.10-05.01.02:577][805]LogAudioMixer: Display: 	Number of Async Source Workers:		  4
+[2026.12.10-05.01.02:577][805]LogAudio: Display: AudioDevice MaxSources: 32
+[2026.12.10-05.01.02:577][805]LogAudio: Display: Audio Spatialization Plugin: None (built-in).
+[2026.12.10-05.01.02:577][805]LogAudio: Display: Audio Reverb Plugin: None (built-in).
+[2026.12.10-05.01.02:577][805]LogAudio: Display: Audio Occlusion Plugin: None (built-in).
+[2026.12.10-05.01.02:580][805]LogAudioMixer: Display: Initializing audio mixer using platform API: 'XAudio2'
+[2026.12.10-05.01.02:659][805]LogAudioMixer: Display: Using Audio Hardware Device スピーカー (Realtek(R) Audio)
+[2026.12.10-05.01.02:660][805]LogAudioMixer: Display: Initializing Sound Submixes...
+[2026.12.10-05.01.02:660][805]LogAudioMixer: Display: Creating Master Submix 'MasterSubmixDefault'
+[2026.12.10-05.01.02:660][805]LogAudioMixer: Display: Creating Master Submix 'MasterReverbSubmixDefault'
+[2026.12.10-05.01.02:660][805]LogAudioMixer: FMixerPlatformXAudio2::StartAudioStream() called. InstanceID=8
+[2026.12.10-05.01.02:660][805]LogAudioMixer: Display: Output buffers initialized: Frames=1024, Channels=2, Samples=2048, InstanceID=8
+[2026.12.10-05.01.02:663][805]LogAudioMixer: Display: Starting AudioMixerPlatformInterface::RunInternal(), InstanceID=8
+[2026.12.10-05.01.02:663][805]LogAudioMixer: Display: FMixerPlatformXAudio2::SubmitBuffer() called for the first time. InstanceID=8
+[2026.12.10-05.01.02:663][805]LogInit: FAudioDevice initialized with ID 8.
+[2026.12.10-05.01.02:663][805]LogAudio: Display: Audio Device (ID: 8) registered with world 'Lvl_Hoshino'.
+[2026.12.10-05.01.02:663][805]LogAudioMixer: Initializing Audio Bus Subsystem for audio device with ID 8
+[2026.12.10-05.01.02:727][805]LogSlate: Updating window title bar state: overlay mode, drag disabled, window buttons hidden, title bar hidden
+[2026.12.10-05.01.02:727][805]LogLoad: Game class is 'BP_GameMode_C'
+[2026.12.10-05.01.02:736][805]LogWorld: Bringing World /Game/FirstPerson/UEDPIE_0_Lvl_Hoshino.Lvl_Hoshino up for play (max tick rate 60) at 2026.12.10-14.01.02
+[2026.12.10-05.01.02:740][805]LogOnline: OSS: Created online subsystem instance for: :Context_14
+[2026.12.10-05.01.02:741][805]LogWorld: Bringing up level for play took: 0.013005
+[2026.12.10-05.01.02:746][805]LogNet: ReplicationDriverClass is null! Not using ReplicationDriver.
+[2026.12.10-05.01.02:746][805]LogNetCore: DDoS detection status: detection enabled: 0 analytics enabled: 0
+[2026.12.10-05.01.02:746][805]LogPushModel: PushModel HandleCreation is now enabled
+[2026.12.10-05.01.02:746][805]LogNet: InitBase GameNetDriver (NetDriverDefinition GameNetDriver) using replication model Generic
+[2026.12.10-05.01.02:746][805]LogInit: WinSock: Socket queue. Rx: 131072 (config 131072) Tx: 131072 (config 131072)
+[2026.12.10-05.01.02:746][805]LogNet: Created socket for bind address: 0.0.0.0:17777
+[2026.12.10-05.01.02:746][805]PacketHandlerLog: Loaded PacketHandler component: Engine.EngineHandlerComponentFactory (StatelessConnectHandlerComponent)
+[2026.12.10-05.01.02:746][805]LogNet: Name:GameNetDriver Def:GameNetDriver IpNetDriver_6 IpNetDriver listening on port 17777
+[2026.12.10-05.01.02:747][805]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently_IncludingInitialMouseDown -> CapturePermanently
+[2026.12.10-05.01.02:748][805]LogTemp: Error: EnemyStatue BeginPlay START
+[2026.12.10-05.01.02:748][805]LogTemp: Error: EnemyStatue BeginPlay AFTER SUPER
+[2026.12.10-05.01.02:748][805]LogTemp: Error: EnemyStatue AIController OK
+[2026.12.10-05.01.02:753][805]PIE: サーバーにログインしました
+[2026.12.10-05.01.02:756][805]PIE: PIE合計開始時間 0.533 秒。
+[2026.12.10-05.01.02:758][805]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.02:758][805]LogTemp: Warning: Statue: Move Result=RequestSuccessful Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.02:785][806]LogCsvProfiler: Display: Metadata set : systemresolution.resx="1912"
+[2026.12.10-05.01.02:785][806]LogCsvProfiler: Display: Metadata set : systemresolution.resy="1090"
+[2026.12.10-05.01.02:792][806]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.02:792][806]LogTemp: Warning: Statue: Move Result=RequestSuccessful Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.02:819][806]LogRenderer: Recreating Persistent SBTs due to initializer changes: 
+		NumShaderSlotsPerGeometrySegment changed: current: 1 - new: 2
+		NumGeometrySegments changed: current: 0 - new: 512
+[2026.12.10-05.01.02:870][807]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.02:904][808]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.02:923][809]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.02:940][810]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.02:956][811]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.02:972][812]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.02:989][813]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.03:007][814]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.03:022][815]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.03:039][816]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.03:056][817]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.03:072][818]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.03:089][819]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.03:106][820]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.03:123][821]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.03:139][822]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.03:139][822]LogTemp: Warning: Statue: Move Result=RequestSuccessful Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.03:155][823]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.03:172][824]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.03:190][825]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.03:206][826]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.03:223][827]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.03:240][828]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.03:256][829]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.03:273][830]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.03:291][831]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.03:310][832]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.03:326][833]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.03:343][834]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.03:359][835]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.03:377][836]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.03:392][837]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.03:410][838]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.03:427][839]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.03:444][840]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.03:459][841]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.03:476][842]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.03:492][843]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.03:492][843]LogTemp: Warning: Statue: Move Result=RequestSuccessful Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.03:510][844]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.03:526][845]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.03:543][846]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.03:560][847]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.03:577][848]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.03:592][849]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.03:609][850]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.03:626][851]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.03:643][852]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.03:683][853]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.03:730][854]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.03:780][855]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.03:831][856]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.03:882][857]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.03:882][857]LogTemp: Warning: Statue: Move Result=RequestSuccessful Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.03:934][858]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.03:987][859]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.04:038][860]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.04:089][861]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.04:137][862]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.04:185][863]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.04:233][864]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.04:277][865]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.04:322][866]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.04:367][867]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.04:413][868]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.04:456][869]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.04:499][870]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.04:547][871]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.04:594][872]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.04:641][873]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.04:688][874]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.04:736][875]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.04:783][876]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.04:831][877]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.04:877][878]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.04:926][879]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.04:973][880]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.05:020][881]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.05:065][882]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.05:112][883]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.05:160][884]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.05:208][885]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.05:257][886]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.05:307][887]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.05:355][888]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.05:406][889]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.05:456][890]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.05:504][891]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.05:554][892]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.05:607][893]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.05:628][894]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.05:644][895]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.05:662][896]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.05:678][897]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.05:694][898]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.05:710][899]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.05:727][900]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.05:743][901]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.05:760][902]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.05:778][903]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.05:793][904]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.05:810][905]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.05:826][906]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.05:843][907]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.05:861][908]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.05:878][909]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.05:894][910]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.05:911][911]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.05:927][912]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.05:944][913]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.05:961][914]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.05:977][915]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.05:993][916]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:010][917]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:027][918]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:044][919]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:061][920]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:078][921]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:093][922]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:111][923]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:127][924]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:144][925]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:162][926]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:178][927]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:194][928]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:211][929]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:228][930]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:244][931]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:260][932]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:277][933]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:294][934]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:310][935]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:327][936]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:344][937]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:361][938]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:377][939]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:394][940]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:411][941]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:428][942]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:444][943]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:461][944]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:477][945]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:493][946]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:513][947]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:529][948]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:545][949]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:562][950]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:579][951]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:595][952]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:612][953]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:629][954]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:646][955]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:662][956]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:679][957]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:695][958]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:713][959]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:730][960]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:747][961]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:763][962]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:781][963]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:796][964]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:813][965]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:831][966]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:847][967]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:863][968]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:880][969]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:896][970]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:915][971]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:931][972]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:947][973]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:964][974]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:981][975]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.06:998][976]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:016][977]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:032][978]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:048][979]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:065][980]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:082][981]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:098][982]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:117][983]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:133][984]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:150][985]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:167][986]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:184][987]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:200][988]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:217][989]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:234][990]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:250][991]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:267][992]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:284][993]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:300][994]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:317][995]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:334][996]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:351][997]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:367][998]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:383][999]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:416][  0]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:432][  1]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:448][  2]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:466][  3]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:482][  4]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:498][  5]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:523][  6]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:539][  7]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:556][  8]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:572][  9]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:589][ 10]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:605][ 11]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:622][ 12]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:639][ 13]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:657][ 14]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:673][ 15]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:693][ 16]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:722][ 17]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:754][ 18]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:789][ 19]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:820][ 20]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:857][ 21]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:894][ 22]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:932][ 23]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.07:971][ 24]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.08:012][ 25]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.08:051][ 26]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.08:092][ 27]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.08:132][ 28]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.08:172][ 29]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.08:211][ 30]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.08:251][ 31]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.08:289][ 32]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.08:328][ 33]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.08:364][ 34]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.08:401][ 35]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.08:439][ 36]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.08:472][ 37]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.08:505][ 38]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.08:539][ 39]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.08:569][ 40]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.08:599][ 41]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.08:628][ 42]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.08:658][ 43]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.08:687][ 44]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.08:715][ 45]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.08:743][ 46]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.08:770][ 47]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.08:801][ 48]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.08:829][ 49]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.08:858][ 50]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.08:886][ 51]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.08:913][ 52]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.08:944][ 53]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.08:944][ 53]LogTemp: Warning: Statue: Move Result=RequestSuccessful Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.08:972][ 54]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.09:001][ 55]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.09:030][ 56]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.09:059][ 57]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.09:091][ 58]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.09:118][ 59]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.09:148][ 60]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.09:177][ 61]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.09:208][ 62]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.09:237][ 63]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.09:267][ 64]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.09:299][ 65]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.09:299][ 65]LogTemp: Warning: Statue: Move Result=RequestSuccessful Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.09:326][ 66]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.09:357][ 67]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.09:387][ 68]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.09:419][ 69]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.09:447][ 70]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.09:477][ 71]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.09:507][ 72]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.09:537][ 73]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.09:567][ 74]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.09:596][ 75]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.09:626][ 76]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.09:657][ 77]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.09:657][ 77]LogTemp: Warning: Statue: Move Result=RequestSuccessful Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.09:687][ 78]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.09:718][ 79]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.09:746][ 80]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.09:779][ 81]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.09:810][ 82]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.09:842][ 83]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.09:872][ 84]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.09:905][ 85]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.09:937][ 86]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.09:967][ 87]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.10:000][ 88]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.10:030][ 89]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.10:030][ 89]LogTemp: Warning: Statue: Move Result=RequestSuccessful Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.10:062][ 90]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.10:093][ 91]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.10:125][ 92]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.10:156][ 93]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.10:189][ 94]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.10:219][ 95]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.10:252][ 96]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.10:284][ 97]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.10:314][ 98]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.10:346][ 99]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.10:378][100]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.10:409][101]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.10:409][101]LogTemp: Warning: Statue: Move Result=RequestSuccessful Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.10:442][102]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.10:473][103]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.10:505][104]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.10:536][105]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.10:569][106]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.10:601][107]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.10:631][108]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.10:663][109]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.10:695][110]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.10:727][111]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.10:759][112]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.10:791][113]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.10:792][113]LogTemp: Warning: Statue: Move Result=RequestSuccessful Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.10:824][114]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.10:855][115]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.10:889][116]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.10:922][117]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.10:955][118]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.10:991][119]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.11:029][120]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.11:065][121]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.11:101][122]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.11:139][123]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.11:172][124]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.11:172][124]LogTemp: Warning: Statue: Move Result=AlreadyAtGoal Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.11:207][125]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.11:243][126]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.11:279][127]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.11:314][128]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.11:348][129]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.11:385][130]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.11:422][131]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.11:460][132]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.11:493][133]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.11:531][134]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.11:531][134]LogTemp: Warning: Statue: Move Result=AlreadyAtGoal Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.11:566][135]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.11:601][136]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.11:636][137]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.11:671][138]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.11:705][139]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.11:742][140]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.11:777][141]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.11:815][142]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.11:851][143]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.11:888][144]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.11:888][144]LogTemp: Warning: Statue: Move Result=AlreadyAtGoal Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.11:924][145]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.11:975][146]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.12:012][147]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.12:049][148]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.12:085][149]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.12:122][150]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.12:159][151]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.12:198][152]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.12:239][153]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.12:276][154]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.12:314][155]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.12:352][156]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.12:389][157]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.12:427][158]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.12:463][159]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.12:502][160]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.12:541][161]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.12:579][162]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.12:618][163]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.12:657][164]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.12:694][165]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.12:731][166]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.12:769][167]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.12:808][168]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.12:846][169]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.12:846][169]LogTemp: Warning: Statue: Move Result=AlreadyAtGoal Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.12:884][170]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.12:924][171]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.12:961][172]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.13:002][173]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.13:041][174]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.13:083][175]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.13:123][176]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.13:163][177]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.13:201][178]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.13:240][179]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.13:279][180]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.13:320][181]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.13:360][182]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.01.13:400][183]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.13:400][183]LogTemp: Warning: Statue: Move Result=AlreadyAtGoal Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.13:439][184]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.13:477][185]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.13:517][186]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.13:558][187]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.13:598][188]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.13:638][189]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.13:677][190]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.13:717][191]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.13:758][192]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.13:758][192]LogTemp: Warning: Statue: Move Result=AlreadyAtGoal Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.13:798][193]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.13:838][194]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.13:878][195]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.13:919][196]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.13:960][197]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.14:001][198]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.14:041][199]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.14:081][200]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.14:119][201]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.14:119][201]LogTemp: Warning: Statue: Move Result=AlreadyAtGoal Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.14:161][202]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.14:203][203]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.14:245][204]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.14:286][205]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.14:329][206]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.14:372][207]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.14:412][208]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.14:453][209]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.14:495][210]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.14:495][210]LogTemp: Warning: Statue: Move Result=AlreadyAtGoal Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.14:536][211]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.14:579][212]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.14:620][213]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.14:661][214]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.14:703][215]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.14:744][216]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.14:786][217]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.14:828][218]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.14:869][219]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.14:869][219]LogTemp: Warning: Statue: Move Result=AlreadyAtGoal Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.14:909][220]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.14:951][221]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.14:992][222]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.15:033][223]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.15:076][224]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.15:118][225]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.15:161][226]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.15:202][227]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.15:247][228]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.15:247][228]LogTemp: Warning: Statue: Move Result=AlreadyAtGoal Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.15:287][229]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.15:328][230]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.15:370][231]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.15:413][232]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.15:456][233]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.15:501][234]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.15:550][235]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.15:600][236]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.15:600][236]LogTemp: Warning: Statue: Move Result=RequestSuccessful Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.15:648][237]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.15:695][238]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.15:740][239]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.15:788][240]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.15:838][241]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.15:885][242]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.15:936][243]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.15:986][244]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.15:986][244]LogTemp: Warning: Statue: Move Result=AlreadyAtGoal Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.16:034][245]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.16:082][246]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.16:133][247]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.16:182][248]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.16:233][249]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.16:283][250]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.16:333][251]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.16:384][252]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.16:384][252]LogTemp: Warning: Statue: Move Result=RequestSuccessful Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.16:432][253]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.16:481][254]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.16:530][255]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.16:580][256]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.16:631][257]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.16:682][258]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.16:736][259]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.16:736][259]LogTemp: Warning: Statue: Move Result=AlreadyAtGoal Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.16:786][260]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.16:838][261]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.16:890][262]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.16:949][263]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.17:002][264]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.17:055][265]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.17:108][266]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.17:108][266]LogTemp: Warning: Statue: Move Result=RequestSuccessful Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.17:161][267]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.17:214][268]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.17:267][269]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.17:320][270]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.17:373][271]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.17:425][272]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.17:478][273]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.17:478][273]LogTemp: Warning: Statue: Move Result=AlreadyAtGoal Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.17:530][274]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.17:584][275]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.17:637][276]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.17:687][277]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.17:740][278]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.17:793][279]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.17:844][280]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.17:844][280]LogTemp: Warning: Statue: Move Result=AlreadyAtGoal Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.17:896][281]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.17:947][282]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.17:999][283]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.18:049][284]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.18:101][285]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.18:152][286]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.18:205][287]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.18:205][287]LogTemp: Warning: Statue: Move Result=AlreadyAtGoal Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.18:256][288]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.18:307][289]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.18:362][290]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.18:414][291]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.18:467][292]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.18:520][293]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.18:572][294]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.18:572][294]LogTemp: Warning: Statue: Move Result=AlreadyAtGoal Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.18:625][295]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.18:678][296]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.18:732][297]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.18:784][298]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.18:837][299]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.18:890][300]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.18:943][301]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.18:943][301]LogTemp: Warning: Statue: Move Result=AlreadyAtGoal Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.18:997][302]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.19:048][303]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.19:100][304]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.19:151][305]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.19:205][306]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.19:257][307]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.19:308][308]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.19:308][308]LogTemp: Warning: Statue: Move Result=RequestSuccessful Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.19:358][309]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.19:410][310]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.19:462][311]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.19:513][312]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.19:565][313]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.19:616][314]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.19:669][315]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.19:669][315]LogTemp: Warning: Statue: Move Result=AlreadyAtGoal Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.19:722][316]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.19:774][317]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.19:826][318]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.19:879][319]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.19:931][320]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.19:984][321]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.20:035][322]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.20:035][322]LogTemp: Warning: Statue: Move Result=RequestSuccessful Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.20:088][323]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.20:142][324]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.20:199][325]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.20:254][326]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.20:311][327]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.20:366][328]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.20:421][329]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.20:421][329]LogTemp: Warning: Statue: Move Result=AlreadyAtGoal Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.20:474][330]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.20:528][331]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.20:547][332]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.20:562][333]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.20:580][334]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.20:597][335]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.20:613][336]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.20:629][337]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.20:646][338]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.20:662][339]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.20:679][340]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.20:696][341]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.20:712][342]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.20:730][343]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.20:745][344]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.20:762][345]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.20:780][346]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.20:780][346]LogTemp: Warning: Statue: Move Result=RequestSuccessful Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.20:796][347]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.20:813][348]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.20:829][349]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.20:846][350]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.20:862][351]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.20:879][352]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.20:896][353]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.20:914][354]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.20:930][355]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.20:946][356]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.20:962][357]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.20:980][358]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.20:996][359]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:013][360]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:029][361]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:045][362]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:062][363]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:079][364]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:096][365]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:112][366]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:129][367]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:129][367]LogTemp: Warning: Statue: Move Result=AlreadyAtGoal Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.21:145][368]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:162][369]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:179][370]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:195][371]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:212][372]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:229][373]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:246][374]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:262][375]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:280][376]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:296][377]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:312][378]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:329][379]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:345][380]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:362][381]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:378][382]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:395][383]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:412][384]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:429][385]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:445][386]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:462][387]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:479][388]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:479][388]LogTemp: Warning: Statue: Move Result=RequestSuccessful Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.21:496][389]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:512][390]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:529][391]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:546][392]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:562][393]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:578][394]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:595][395]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:612][396]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:628][397]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:644][398]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:662][399]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:679][400]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:695][401]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:712][402]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:729][403]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:746][404]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:762][405]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:779][406]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:795][407]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:813][408]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:829][409]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:829][409]LogTemp: Warning: Statue: Move Result=AlreadyAtGoal Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.21:845][410]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:862][411]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:879][412]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:895][413]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:912][414]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:930][415]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:945][416]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:962][417]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:979][418]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.21:996][419]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.22:012][420]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.22:029][421]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.22:046][422]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.22:063][423]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.22:079][424]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.22:096][425]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.22:112][426]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.22:129][427]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.22:145][428]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.22:162][429]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.22:178][430]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.22:178][430]LogTemp: Warning: Statue: Move Result=RequestSuccessful Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.22:195][431]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.22:213][432]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.22:229][433]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.22:246][434]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.22:262][435]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.22:279][436]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.22:295][437]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.22:312][438]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.22:329][439]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.22:346][440]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.22:363][441]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.22:379][442]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.22:396][443]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.22:413][444]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.22:430][445]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.22:446][446]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.22:462][447]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.22:480][448]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.22:496][449]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.22:513][450]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.22:530][451]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.22:530][451]LogTemp: Warning: Statue: Move Result=AlreadyAtGoal Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.22:547][452]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.22:563][453]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.22:585][454]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.22:613][455]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.22:645][456]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.22:677][457]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.22:710][458]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.22:742][459]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.22:776][460]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.22:810][461]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.22:843][462]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.22:877][463]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.22:912][464]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.22:912][464]LogTemp: Warning: Statue: Move Result=RequestSuccessful Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.22:944][465]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.22:978][466]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.23:010][467]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.23:042][468]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.23:075][469]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.23:106][470]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.23:138][471]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.23:167][472]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.23:198][473]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.23:229][474]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.23:255][475]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.23:283][476]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.23:283][476]LogTemp: Warning: Statue: Move Result=AlreadyAtGoal Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.23:311][477]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.23:340][478]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.23:368][479]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.23:396][480]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.23:423][481]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.23:450][482]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.23:479][483]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.23:509][484]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.23:536][485]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.23:563][486]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.23:591][487]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.23:620][488]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.23:647][489]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.23:647][489]LogTemp: Warning: Statue: Move Result=RequestSuccessful Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.23:677][490]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.23:704][491]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.23:732][492]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.23:759][493]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.23:787][494]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.23:815][495]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.23:843][496]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.23:871][497]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.23:899][498]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.23:928][499]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.23:954][500]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.23:982][501]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.24:012][502]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.24:012][502]LogTemp: Warning: Statue: Move Result=AlreadyAtGoal Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.24:041][503]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.24:067][504]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.24:096][505]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.24:123][506]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.24:149][507]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.24:178][508]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.24:206][509]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.24:234][510]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.24:261][511]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.24:289][512]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.24:318][513]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.24:349][514]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.24:375][515]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.24:375][515]LogTemp: Warning: Statue: Move Result=RequestSuccessful Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.24:404][516]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.24:432][517]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.24:461][518]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.24:486][519]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.24:514][520]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.24:541][521]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.24:569][522]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.24:596][523]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.24:624][524]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.24:652][525]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.24:680][526]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.24:707][527]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.24:736][528]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.24:736][528]LogTemp: Warning: Statue: Move Result=AlreadyAtGoal Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.24:763][529]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.24:791][530]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.24:821][531]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.24:851][532]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.24:876][533]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.24:905][534]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.24:933][535]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.24:961][536]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.24:987][537]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.25:015][538]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.25:044][539]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.25:071][540]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.25:101][541]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.25:101][541]LogTemp: Warning: Statue: Move Result=AlreadyAtGoal Target=BP_MyCharacter_C_0
+[2026.12.10-05.01.25:129][542]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.25:157][543]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.01.25:185][543]LogSlate: Updating window title bar state: overlay mode, drag disabled, window buttons hidden, title bar hidden
+[2026.12.10-05.01.25:185][543]LogWorld: BeginTearingDown for /Game/FirstPerson/UEDPIE_0_Lvl_Hoshino
+[2026.12.10-05.01.25:185][543]LogCrowdFollowing: Warning: Unable to find RecastNavMesh instance while trying to create UCrowdManager instance
+[2026.12.10-05.01.25:187][543]LogSlate: Window 'HoopRunners プレビュー [NetMode: Server 0]  (64-ビット/PC D3D SM6)' being destroyed
+[2026.12.10-05.01.25:232][543]LogWorld: UWorld::CleanupWorld for Lvl_Hoshino, bSessionEnded=true, bCleanupResources=true
+[2026.12.10-05.01.25:237][543]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.10-05.01.25:237][543]LogWorldPartition: UWorldPartition::Uninitialize : World = /Game/FirstPerson/UEDPIE_0_Lvl_Hoshino.Lvl_Hoshino
+[2026.12.10-05.01.25:249][543]LogNet: World NetDriver shutdown IpNetDriver_6 [GameNetDriver]
+[2026.12.10-05.01.25:249][543]LogNet: DestroyNamedNetDriver: Name:GameNetDriver Def:GameNetDriver IpNetDriver_6 
+[2026.12.10-05.01.25:249][543]LogExit: Name:GameNetDriver Def:GameNetDriver IpNetDriver_6 shut down
+[2026.12.10-05.01.25:249][543]LogPlayLevel: Display: Shutting down PIE online subsystems
+[2026.12.10-05.01.25:256][543]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.10-05.01.25:309][543]LogAudio: Display: Audio Device unregistered from world 'None'.
+[2026.12.10-05.01.25:332][543]LogAudioMixer: Deinitializing Audio Bus Subsystem for audio device with ID 8
+[2026.12.10-05.01.25:332][543]LogAudioMixer: Display: FMixerPlatformXAudio2::StopAudioStream() called. InstanceID=8, StreamState=4
+[2026.12.10-05.01.25:337][543]LogAudioMixer: Display: FMixerPlatformXAudio2::StopAudioStream() called. InstanceID=8, StreamState=2
+[2026.12.10-05.01.25:380][543]LogUObjectHash: Compacting FUObjectHashTables data took   3.61ms
+[2026.12.10-05.01.25:494][544]LogPlayLevel: Display: Destroying online subsystem :Context_14
+[2026.12.10-05.01.35:245][654]Candidate modules for hot reload:
+[2026.12.10-05.01.35:245][654]  HoopRunners
+[2026.12.10-05.01.35:256][654]Launching UnrealBuildTool... [C:/Program Files/Epic Games/UE_5.6/Engine/Build/BatchFiles/Build.bat  -ModuleWithSuffix=HoopRunners,7262 HoopRunnersEditor Win64 Development -Project="C:/Users/ydauser01/Documents/_git/HoopRun/HoopRunners/HoopRunners.uproject" "C:/Users/ydauser01/Documents/_git/HoopRun/HoopRunners/HoopRunners.uproject"  -IgnoreJunk]
+[2026.12.10-05.01.35:281][654]Warning: Starting HotReload took  0.1s.
+[2026.12.10-05.02.06:458][320]CompilerResultsLog: Using bundled DotNet SDK version: 8.0.300 win-x64
+[2026.12.10-05.02.06:458][320]CompilerResultsLog: Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" -ModuleWithSuffix=HoopRunners,7262 HoopRunnersEditor Win64 Development -Project="C:/Users/ydauser01/Documents/_git/HoopRun/HoopRunners/HoopRunners.uproject" "C:/Users/ydauser01/Documents/_git/HoopRun/HoopRunners/HoopRunners.uproject"  -IgnoreJunk
+[2026.12.10-05.02.06:458][320]CompilerResultsLog: Log file: C:\Users\ydauser01\AppData\Local\UnrealBuildTool\Log.txt
+[2026.12.10-05.02.06:458][320]CompilerResultsLog: Using 'git status' to determine working set for adaptive non-unity build (C:\Users\ydauser01\Documents\_git\HoopRun).
+[2026.12.10-05.02.06:458][320]CompilerResultsLog: Invalidating makefile for HoopRunnersEditor (working set of source files changed)
+[2026.12.10-05.02.06:458][320]CompilerResultsLog: Building HoopRunnersEditor...
+[2026.12.10-05.02.06:458][320]CompilerResultsLog: Using Visual Studio 2022 14.38.33145 toolchain (C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.38.33130) and Windows 10.0.22621.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+[2026.12.10-05.02.06:458][320]CompilerResultsLog: [Upgrade]
+[2026.12.10-05.02.06:458][320]CompilerResultsLog: [Upgrade] Using backward-compatible include order. The latest version of UE has changed the order of includes, which may require code changes. The current setting is:
+[2026.12.10-05.02.06:458][320]CompilerResultsLog: [Upgrade]     IncludeOrderVersion = EngineIncludeOrderVersion.Unreal5_3
+[2026.12.10-05.02.06:458][320]CompilerResultsLog: [Upgrade] Suppress this message by setting 'IncludeOrderVersion = EngineIncludeOrderVersion.Unreal5_6;' in HoopRunnersEditor.Target.cs.
+[2026.12.10-05.02.06:458][320]CompilerResultsLog: [Upgrade] Alternatively you can set this to 'EngineIncludeOrderVersion.Latest' to always use the latest include order. This will potentially cause compile errors when integrating new versions of the engine.
+[2026.12.10-05.02.06:458][320]CompilerResultsLog: [Upgrade]
+[2026.12.10-05.02.06:458][320]CompilerResultsLog: Determining max actions to execute in parallel (10 physical cores, 16 logical cores)
+[2026.12.10-05.02.06:458][320]CompilerResultsLog:   Executing up to 10 processes, one per physical core
+[2026.12.10-05.02.06:458][320]CompilerResultsLog:   Requested 1.5 GB memory per action, 7.93 GB available: limiting max parallel actions to 5
+[2026.12.10-05.02.06:458][320]CompilerResultsLog: Using Unreal Build Accelerator local executor to run 4 action(s)
+[2026.12.10-05.02.06:458][320]CompilerResultsLog:   Storage capacity 40Gb
+[2026.12.10-05.02.06:458][320]CompilerResultsLog: ---- Starting trace: 261210_140151 ----
+[2026.12.10-05.02.06:458][320]CompilerResultsLog: UbaSessionServer - Disable remote execution (remote sessions will finish current processes)
+[2026.12.10-05.02.06:458][320]CompilerResultsLog: ------ Building 4 action(s) started ------
+[2026.12.10-05.02.06:458][320]CompilerResultsLog: [1/4] Compile [x64] Module.HoopRunners.cpp
+[2026.12.10-05.02.06:458][320]CompilerResultsLog: [2/4] Link [x64] UnrealEditor-HoopRunners-7262.lib
+[2026.12.10-05.02.06:458][320]CompilerResultsLog:    ???C?u???? C:/Users/ydauser01/Documents/_git/HoopRun/HoopRunners/Intermediate/Build/Win64/x64/UnrealEditor/Development/HoopRunners/UnrealEditor-HoopRunners-7262.lib ?ƃI?u?W?F?N?g C:/Users/ydauser01/Documents/_git/HoopRun/HoopRunners/Intermediate/Build/Win64/x64/UnrealEditor/Development/HoopRunners/UnrealEditor-HoopRunners-7262.exp ??????
+[2026.12.10-05.02.06:458][320]CompilerResultsLog: [3/4] Link [x64] UnrealEditor-HoopRunners-7262.dll
+[2026.12.10-05.02.06:458][320]CompilerResultsLog: [4/4] WriteMetadata HoopRunnersEditor.target (UBA disabled)
+[2026.12.10-05.02.06:458][320]CompilerResultsLog: Trace written to file C:/Users/ydauser01/AppData/Local/UnrealBuildTool/Log.uba with size 4.3kb
+[2026.12.10-05.02.06:458][320]CompilerResultsLog: Total time in Unreal Build Accelerator local executor: 14.64 seconds
+[2026.12.10-05.02.06:458][320]CompilerResultsLog: 
+[2026.12.10-05.02.06:458][320]CompilerResultsLog: Result: Succeeded
+[2026.12.10-05.02.06:458][320]CompilerResultsLog: Total execution time: 30.54 seconds
+[2026.12.10-05.02.06:458][320]LogMainFrame: MainFrame: Module compiling took 31.219 seconds
+[2026.12.10-05.02.06:478][320]LogUObjectHash: Compacting FUObjectHashTables data took   1.29ms
+[2026.12.10-05.02.06:682][320]LogUObjectHash: Compacting FUObjectHashTables data took   1.03ms
+[2026.12.10-05.02.06:707][320]Display: HotReload took 31.5s.
+[2026.12.10-05.02.06:707][320]Display: Reload/Re-instancing Complete: 1 package changed, 17 classes unchanged, 5 enums unchanged, 2 scriptstructs unchanged, 55 functions remapped, 2 scriptstructs remapped
+[2026.12.10-05.03.12:206][684]LogChaosDD: Not creating Chaos Debug Draw Scene for world World_7
+[2026.12.10-05.03.12:256][685]LogChaosDD: Not creating Chaos Debug Draw Scene for world World_8
+[2026.12.10-05.03.12:284][686]LogChaosDD: Not creating Chaos Debug Draw Scene for world World_9
+[2026.12.10-05.04.32:323][342]Candidate modules for hot reload:
+[2026.12.10-05.04.32:323][342]  HoopRunners
+[2026.12.10-05.04.32:332][342]Launching UnrealBuildTool... [C:/Program Files/Epic Games/UE_5.6/Engine/Build/BatchFiles/Build.bat  -ModuleWithSuffix=HoopRunners,9500 HoopRunnersEditor Win64 Development -Project="C:/Users/ydauser01/Documents/_git/HoopRun/HoopRunners/HoopRunners.uproject" "C:/Users/ydauser01/Documents/_git/HoopRun/HoopRunners/HoopRunners.uproject"  -IgnoreJunk]
+[2026.12.10-05.04.32:368][342]Warning: Starting HotReload took  0.1s.
+[2026.12.10-05.05.01:312][963]CompilerResultsLog: Using bundled DotNet SDK version: 8.0.300 win-x64
+[2026.12.10-05.05.01:312][963]CompilerResultsLog: Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" -ModuleWithSuffix=HoopRunners,9500 HoopRunnersEditor Win64 Development -Project="C:/Users/ydauser01/Documents/_git/HoopRun/HoopRunners/HoopRunners.uproject" "C:/Users/ydauser01/Documents/_git/HoopRun/HoopRunners/HoopRunners.uproject"  -IgnoreJunk
+[2026.12.10-05.05.01:312][963]CompilerResultsLog: Log file: C:\Users\ydauser01\AppData\Local\UnrealBuildTool\Log.txt
+[2026.12.10-05.05.01:312][963]CompilerResultsLog: Using 'git status' to determine working set for adaptive non-unity build (C:\Users\ydauser01\Documents\_git\HoopRun).
+[2026.12.10-05.05.01:312][963]CompilerResultsLog: Invalidating makefile for HoopRunnersEditor (working set of source files changed)
+[2026.12.10-05.05.01:312][963]CompilerResultsLog: Building HoopRunnersEditor...
+[2026.12.10-05.05.01:312][963]CompilerResultsLog: Using Visual Studio 2022 14.38.33145 toolchain (C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.38.33130) and Windows 10.0.22621.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+[2026.12.10-05.05.01:312][963]CompilerResultsLog: [Upgrade]
+[2026.12.10-05.05.01:312][963]CompilerResultsLog: [Upgrade] Using backward-compatible include order. The latest version of UE has changed the order of includes, which may require code changes. The current setting is:
+[2026.12.10-05.05.01:312][963]CompilerResultsLog: [Upgrade]     IncludeOrderVersion = EngineIncludeOrderVersion.Unreal5_3
+[2026.12.10-05.05.01:312][963]CompilerResultsLog: [Upgrade] Suppress this message by setting 'IncludeOrderVersion = EngineIncludeOrderVersion.Unreal5_6;' in HoopRunnersEditor.Target.cs.
+[2026.12.10-05.05.01:312][963]CompilerResultsLog: [Upgrade] Alternatively you can set this to 'EngineIncludeOrderVersion.Latest' to always use the latest include order. This will potentially cause compile errors when integrating new versions of the engine.
+[2026.12.10-05.05.01:312][963]CompilerResultsLog: [Upgrade]
+[2026.12.10-05.05.01:312][963]CompilerResultsLog: [Adaptive Build] Excluded from HoopRunners unity file: MyCharacter.cpp
+[2026.12.10-05.05.01:312][963]CompilerResultsLog: Determining max actions to execute in parallel (10 physical cores, 16 logical cores)
+[2026.12.10-05.05.01:312][963]CompilerResultsLog:   Executing up to 10 processes, one per physical core
+[2026.12.10-05.05.01:314][963]CompilerResultsLog:   Requested 1.5 GB memory per action, 8.88 GB available: limiting max parallel actions to 5
+[2026.12.10-05.05.01:314][963]CompilerResultsLog: Using Unreal Build Accelerator local executor to run 5 action(s)
+[2026.12.10-05.05.01:314][963]CompilerResultsLog:   Storage capacity 40Gb
+[2026.12.10-05.05.01:314][963]CompilerResultsLog: ---- Starting trace: 261210_140450 ----
+[2026.12.10-05.05.01:314][963]CompilerResultsLog: UbaServer - Listening on 0.0.0.0:1345
+[2026.12.10-05.05.01:314][963]CompilerResultsLog: ------ Building 5 action(s) started ------
+[2026.12.10-05.05.01:314][963]CompilerResultsLog: [1/5] Compile [x64] MyCharacter.cpp
+[2026.12.10-05.05.01:314][963]CompilerResultsLog: [2/5] Compile [x64] Module.HoopRunners.cpp
+[2026.12.10-05.05.01:314][963]CompilerResultsLog: [3/5] Link [x64] UnrealEditor-HoopRunners-9500.lib
+[2026.12.10-05.05.01:314][963]CompilerResultsLog:    ???C?u???? C:/Users/ydauser01/Documents/_git/HoopRun/HoopRunners/Intermediate/Build/Win64/x64/UnrealEditor/Development/HoopRunners/UnrealEditor-HoopRunners-9500.lib ?ƃI?u?W?F?N?g C:/Users/ydauser01/Documents/_git/HoopRun/HoopRunners/Intermediate/Build/Win64/x64/UnrealEditor/Development/HoopRunners/UnrealEditor-HoopRunners-9500.exp ??????
+[2026.12.10-05.05.01:314][963]CompilerResultsLog: [4/5] Link [x64] UnrealEditor-HoopRunners-9500.dll
+[2026.12.10-05.05.01:314][963]CompilerResultsLog: [5/5] WriteMetadata HoopRunnersEditor.target (UBA disabled)
+[2026.12.10-05.05.01:314][963]CompilerResultsLog: Trace written to file C:/Users/ydauser01/AppData/Local/UnrealBuildTool/Log.uba with size 4.1kb
+[2026.12.10-05.05.01:314][963]CompilerResultsLog: Total time in Unreal Build Accelerator local executor: 10.69 seconds
+[2026.12.10-05.05.01:314][963]CompilerResultsLog: 
+[2026.12.10-05.05.01:314][963]CompilerResultsLog: Result: Succeeded
+[2026.12.10-05.05.01:314][963]CompilerResultsLog: Total execution time: 28.26 seconds
+[2026.12.10-05.05.01:314][963]LogMainFrame: MainFrame: Module compiling took 29.001 seconds
+[2026.12.10-05.05.01:413][963]LogUObjectHash: Compacting FUObjectHashTables data took   1.53ms
+[2026.12.10-05.05.01:791][963]LogUObjectHash: Compacting FUObjectHashTables data took   1.84ms
+[2026.12.10-05.05.01:826][963]Display: HotReload took 29.5s.
+[2026.12.10-05.05.01:826][963]Display: Reload/Re-instancing Complete: 1 package changed, 17 classes unchanged, 5 enums unchanged, 2 scriptstructs unchanged, 55 functions remapped, 2 scriptstructs remapped
+[2026.12.10-05.06.04:885][577]LogEOSSDK: LogEOS: Updating Product SDK Config, Time: 2394.828125
+[2026.12.10-05.06.05:171][594]LogEOSSDK: LogEOS: SDK Config Product Update Request Completed - No Change
+[2026.12.10-05.06.05:171][594]LogEOSSDK: LogEOS: ScheduleNextSDKConfigDataUpdate - Time: 2395.096191, Update Interval: 357.529846
+[2026.12.10-05.07.55:271][187]LogDebuggerCommands: Repeating last play command: 新規エディタウィンドウ (PIE)
+[2026.12.10-05.07.55:299][187]LogContentBundle: [Lvl_Hoshino(エディタ)] Generating Streaming for 0 Content Bundles.
+[2026.12.10-05.07.55:299][187]LogWorldPartition: Display: GenerateStreaming for 'Lvl_Hoshino' started...
+[2026.12.10-05.07.55:301][187]LogWorldPartition: Display: GenerateStreaming for 'Lvl_Hoshino' took 1.597 ms (total: 11.894 ms)
+[2026.12.10-05.07.55:366][187]LogSlate: Warning: Could not find Glyph Index 0 with codepoint U+183, getting last resort font data ../../../Engine/Content/Slate/Fonts/DroidSansFallback.ttf
+[2026.12.10-05.07.55:368][187]LogSlate: Warning: Could not find Glyph Index 0 with codepoint U+183, getting last resort font data ../../../Engine/Content/Slate/Fonts/DroidSansFallback.ttf
+[2026.12.10-05.07.55:369][187]LogPlayLevel: PlayLevel: No blueprints needed recompiling
+[2026.12.10-05.07.55:369][187]LogPlayLevel: Creating play world package: /Game/FirstPerson/UEDPIE_0_Lvl_Hoshino
+[2026.12.10-05.07.55:399][187]LogWorldPartition: Display: UWorldPartition::PostDuplicatePIE started...
+[2026.12.10-05.07.55:404][187]LogWorldPartition: Display: UWorldPartition::PostDuplicatePIE took 5.062 ms (total: 23.485 ms)
+[2026.12.10-05.07.55:404][187]LogPlayLevel: PIE: StaticDuplicateObject took: (0.034437s)
+[2026.12.10-05.07.55:404][187]LogPlayLevel: PIE: Created PIE world by copying editor world from /Game/FirstPerson/Lvl_Hoshino.Lvl_Hoshino to /Game/FirstPerson/UEDPIE_0_Lvl_Hoshino.Lvl_Hoshino (0.034512s)
+[2026.12.10-05.07.55:521][187]LogUObjectHash: Compacting FUObjectHashTables data took   2.58ms
+[2026.12.10-05.07.55:522][187]LogChaosDD: Creating Chaos Debug Draw Scene for world Lvl_Hoshino
+[2026.12.10-05.07.55:525][187]LogWorldPartition: ULevel::OnLevelLoaded(Lvl_Hoshino)(bIsOwningWorldGameWorld=1, bIsOwningWorldPartitioned=1, InitializeForMainWorld=1, InitializeForEditor=0, InitializeForGame=1)
+[2026.12.10-05.07.55:525][187]LogWorldPartition: Display: WorldPartition initialize started...
+[2026.12.10-05.07.55:525][187]LogWorldPartition: UWorldPartition::Initialize : World = /Game/FirstPerson/UEDPIE_0_Lvl_Hoshino.Lvl_Hoshino, World Type = PIE, IsMainWorldPartition = 1, Location = V(0), Rotation = R(0), IsEditor = 0, IsGame = 0, IsPIEWorldTravel = 0, IsCooking = 0
+[2026.12.10-05.07.55:525][187]LogWorldPartition: UWorldPartition::Initialize Context : World NetMode = Listen Server, IsServer = 1, IsDedicatedServer = 0, IsServerStreamingEnabled = 0, IsServerStreamingOutEnabled = 0, IsUsingMakingVisibleTransaction = 0, IsUsingMakingInvisibleTransaction = 0
+[2026.12.10-05.07.55:531][187]LogWorldPartition: Display: WorldPartition initialize took 6.017 ms (total: 588.142 ms)
+[2026.12.10-05.07.55:531][187]LogPlayLevel: PIE: World Init took: (0.008843s)
+[2026.12.10-05.07.55:532][187]LogAudio: Display: Creating Audio Device:                 Id: 9, Scope: Unique, Realtime: True
+[2026.12.10-05.07.55:532][187]LogAudioMixer: Display: Audio Mixer Platform Settings:
+[2026.12.10-05.07.55:532][187]LogAudioMixer: Display: 	Sample Rate:						  48000
+[2026.12.10-05.07.55:532][187]LogAudioMixer: Display: 	Callback Buffer Frame Size Requested: 1024
+[2026.12.10-05.07.55:532][187]LogAudioMixer: Display: 	Callback Buffer Frame Size To Use:	  1024
+[2026.12.10-05.07.55:532][187]LogAudioMixer: Display: 	Number of buffers to queue:			  1
+[2026.12.10-05.07.55:532][187]LogAudioMixer: Display: 	Max Channels (voices):				  32
+[2026.12.10-05.07.55:532][187]LogAudioMixer: Display: 	Number of Async Source Workers:		  4
+[2026.12.10-05.07.55:532][187]LogAudio: Display: AudioDevice MaxSources: 32
+[2026.12.10-05.07.55:532][187]LogAudio: Display: Audio Spatialization Plugin: None (built-in).
+[2026.12.10-05.07.55:532][187]LogAudio: Display: Audio Reverb Plugin: None (built-in).
+[2026.12.10-05.07.55:532][187]LogAudio: Display: Audio Occlusion Plugin: None (built-in).
+[2026.12.10-05.07.55:535][187]LogAudioMixer: Display: Initializing audio mixer using platform API: 'XAudio2'
+[2026.12.10-05.07.55:639][187]LogAudioMixer: Display: Using Audio Hardware Device スピーカー (Realtek(R) Audio)
+[2026.12.10-05.07.55:639][187]LogAudioMixer: Display: Initializing Sound Submixes...
+[2026.12.10-05.07.55:639][187]LogAudioMixer: Display: Creating Master Submix 'MasterSubmixDefault'
+[2026.12.10-05.07.55:639][187]LogAudioMixer: Display: Creating Master Submix 'MasterReverbSubmixDefault'
+[2026.12.10-05.07.55:640][187]LogAudioMixer: FMixerPlatformXAudio2::StartAudioStream() called. InstanceID=9
+[2026.12.10-05.07.55:640][187]LogAudioMixer: Display: Output buffers initialized: Frames=1024, Channels=2, Samples=2048, InstanceID=9
+[2026.12.10-05.07.55:643][187]LogAudioMixer: Display: Starting AudioMixerPlatformInterface::RunInternal(), InstanceID=9
+[2026.12.10-05.07.55:643][187]LogAudioMixer: Display: FMixerPlatformXAudio2::SubmitBuffer() called for the first time. InstanceID=9
+[2026.12.10-05.07.55:643][187]LogInit: FAudioDevice initialized with ID 9.
+[2026.12.10-05.07.55:643][187]LogAudio: Display: Audio Device (ID: 9) registered with world 'Lvl_Hoshino'.
+[2026.12.10-05.07.55:643][187]LogAudioMixer: Initializing Audio Bus Subsystem for audio device with ID 9
+[2026.12.10-05.07.55:728][187]LogSlate: Updating window title bar state: overlay mode, drag disabled, window buttons hidden, title bar hidden
+[2026.12.10-05.07.55:728][187]LogLoad: Game class is 'BP_GameMode_C'
+[2026.12.10-05.07.55:741][187]LogWorld: Bringing World /Game/FirstPerson/UEDPIE_0_Lvl_Hoshino.Lvl_Hoshino up for play (max tick rate 60) at 2026.12.10-14.07.55
+[2026.12.10-05.07.55:745][187]LogOnline: OSS: Created online subsystem instance for: :Context_18
+[2026.12.10-05.07.55:747][187]LogWorld: Bringing up level for play took: 0.018380
+[2026.12.10-05.07.55:754][187]LogNet: ReplicationDriverClass is null! Not using ReplicationDriver.
+[2026.12.10-05.07.55:754][187]LogNetCore: DDoS detection status: detection enabled: 0 analytics enabled: 0
+[2026.12.10-05.07.55:754][187]LogPushModel: PushModel HandleCreation is now enabled
+[2026.12.10-05.07.55:754][187]LogNet: InitBase GameNetDriver (NetDriverDefinition GameNetDriver) using replication model Generic
+[2026.12.10-05.07.55:754][187]LogInit: WinSock: Socket queue. Rx: 131072 (config 131072) Tx: 131072 (config 131072)
+[2026.12.10-05.07.55:755][187]LogNet: Created socket for bind address: 0.0.0.0:17777
+[2026.12.10-05.07.55:755][187]PacketHandlerLog: Loaded PacketHandler component: Engine.EngineHandlerComponentFactory (StatelessConnectHandlerComponent)
+[2026.12.10-05.07.55:755][187]LogNet: Name:GameNetDriver Def:GameNetDriver IpNetDriver_7 IpNetDriver listening on port 17777
+[2026.12.10-05.07.55:756][187]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently_IncludingInitialMouseDown -> CapturePermanently
+[2026.12.10-05.07.55:757][187]LogTemp: Error: EnemyStatue BeginPlay START
+[2026.12.10-05.07.55:757][187]LogTemp: Error: EnemyStatue BeginPlay AFTER SUPER
+[2026.12.10-05.07.55:757][187]LogTemp: Error: EnemyStatue AIController OK
+[2026.12.10-05.07.55:767][187]PIE: サーバーにログインしました
+[2026.12.10-05.07.55:772][187]PIE: PIE合計開始時間 0.472 秒。
+[2026.12.10-05.07.55:773][187]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.55:773][187]LogTemp: Warning: Statue: Move Result=RequestSuccessful Target=BP_MyCharacter_C_0
+[2026.12.10-05.07.55:811][188]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.55:811][188]LogTemp: Warning: Statue: Move Result=RequestSuccessful Target=BP_MyCharacter_C_0
+[2026.12.10-05.07.55:839][188]LogRenderer: Recreating Persistent SBTs due to initializer changes: 
+		NumShaderSlotsPerGeometrySegment changed: current: 1 - new: 2
+		NumGeometrySegments changed: current: 0 - new: 512
+[2026.12.10-05.07.55:890][189]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.55:925][190]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.55:941][191]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.55:959][192]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.55:975][193]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.55:992][194]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:008][195]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:025][196]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:041][197]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:058][198]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:074][199]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:091][200]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:107][201]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:124][202]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:141][203]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:158][204]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:158][204]LogTemp: Warning: Statue: Move Result=RequestSuccessful Target=BP_MyCharacter_C_0
+[2026.12.10-05.07.56:174][205]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:191][206]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:207][207]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:224][208]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:241][209]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:257][210]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:274][211]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:291][212]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:308][213]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:324][214]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:341][215]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:358][216]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:375][217]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:391][218]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:408][219]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:425][220]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:441][221]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:459][222]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:475][223]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:492][224]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:509][225]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:509][225]LogTemp: Warning: Statue: Move Result=RequestSuccessful Target=BP_MyCharacter_C_0
+[2026.12.10-05.07.56:526][226]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:541][227]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:559][228]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:575][229]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:591][230]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:608][231]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:625][232]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:641][233]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:658][234]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:680][235]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:697][236]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:713][237]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:730][238]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:747][239]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:763][240]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:780][241]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:797][242]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:813][243]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:830][244]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:846][245]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:864][246]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:864][246]LogTemp: Warning: Statue: Move Result=AlreadyAtGoal Target=BP_MyCharacter_C_0
+[2026.12.10-05.07.56:881][247]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:898][248]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:914][249]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.56:931][250]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.56:948][251]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.56:964][252]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.56:980][253]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.56:997][254]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:013][255]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:030][256]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:047][257]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:063][258]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:080][259]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:097][260]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:113][261]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:130][262]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:147][263]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:163][264]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:180][265]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:197][266]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:212][267]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:230][268]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:247][269]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:263][270]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:280][271]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:296][272]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:312][273]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:330][274]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:347][275]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:363][276]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:380][277]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:397][278]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:413][279]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:430][280]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:447][281]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:462][282]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:480][283]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:497][284]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:514][285]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:531][286]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:547][287]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:563][288]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:581][289]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:597][290]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:614][291]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:630][292]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:647][293]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:663][294]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:681][295]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:697][296]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:714][297]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:731][298]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:747][299]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:764][300]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:780][301]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:798][302]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:814][303]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:836][304]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:865][305]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:896][306]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:929][307]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:961][308]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.57:995][309]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.57:995][309]LogTemp: Warning: Statue: Move Result=RequestSuccessful Target=BP_MyCharacter_C_0
+[2026.12.10-05.07.58:030][310]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.58:066][311]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.58:102][312]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.58:138][313]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.58:177][314]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.58:216][315]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.58:258][316]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.58:298][317]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.58:339][318]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.58:380][319]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.58:380][319]LogTemp: Warning: Statue: Move Result=RequestSuccessful Target=BP_MyCharacter_C_0
+[2026.12.10-05.07.58:423][320]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.58:463][321]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.58:502][322]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.58:542][323]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.58:582][324]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.58:621][325]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.58:658][326]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.58:695][327]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.58:733][328]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.58:733][328]LogTemp: Warning: Statue: Move Result=RequestSuccessful Target=BP_MyCharacter_C_0
+[2026.12.10-05.07.58:767][329]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.58:801][330]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.58:833][331]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.58:866][332]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.58:897][333]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.58:928][334]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.58:957][335]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.58:988][336]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.59:019][337]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.59:049][338]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.59:079][339]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.59:109][340]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.59:140][341]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.59:169][342]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.59:199][343]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.59:230][344]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.59:260][345]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.59:292][346]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.59:321][347]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.59:353][348]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.59:383][349]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.59:412][350]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.59:444][351]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.59:472][352]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.59:504][353]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.59:534][354]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.59:565][355]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.59:595][356]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.59:625][357]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.59:656][358]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.59:687][359]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.59:717][360]LogTemp: Warning: Statue: WATCHED - STOP
+[2026.12.10-05.07.59:748][361]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.59:748][361]LogTemp: Warning: Statue: Move Result=RequestSuccessful Target=BP_MyCharacter_C_0
+[2026.12.10-05.07.59:777][362]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.59:808][363]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.59:839][364]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.59:869][365]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.59:900][366]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.59:929][367]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.59:960][368]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.07.59:990][369]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.00:021][370]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.00:050][371]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.00:081][372]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.00:112][373]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.00:112][373]LogTemp: Warning: Statue: Move Result=RequestSuccessful Target=BP_MyCharacter_C_0
+[2026.12.10-05.08.00:143][374]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.00:173][375]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.00:202][376]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.00:233][377]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.00:264][378]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.00:295][379]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.00:325][380]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.00:355][381]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.00:385][382]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.00:416][383]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.00:446][384]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.00:477][385]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.00:477][385]LogTemp: Warning: Statue: Move Result=AlreadyAtGoal Target=BP_MyCharacter_C_0
+[2026.12.10-05.08.00:508][386]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.00:538][387]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.00:570][388]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.00:599][389]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.00:629][390]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.00:660][391]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.00:690][392]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.00:721][393]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.00:752][394]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.00:782][395]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.00:812][396]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.00:842][397]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.00:842][397]LogTemp: Warning: Statue: Move Result=AlreadyAtGoal Target=BP_MyCharacter_C_0
+[2026.12.10-05.08.00:874][398]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.00:904][399]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.00:943][400]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.00:968][401]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.01:000][402]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.01:032][403]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.01:064][404]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.01:096][405]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.01:129][406]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.01:161][407]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.01:193][408]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.01:225][409]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.01:225][409]LogTemp: Warning: Statue: Move Result=AlreadyAtGoal Target=BP_MyCharacter_C_0
+[2026.12.10-05.08.01:258][410]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.01:290][411]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.01:322][412]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.01:354][413]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.01:386][414]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.01:418][415]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.01:450][416]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.01:482][417]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.01:514][418]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.01:546][419]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.01:578][420]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.01:579][420]LogTemp: Warning: Statue: Move Result=AlreadyAtGoal Target=BP_MyCharacter_C_0
+[2026.12.10-05.08.01:611][421]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.01:642][422]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.01:675][423]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.01:709][424]LogTemp: Warning: Statue: NOT WATCHED - MOVE
+[2026.12.10-05.08.01:745][424]LogSlate: Updating window title bar state: overlay mode, drag disabled, window buttons hidden, title bar hidden
+[2026.12.10-05.08.01:746][424]LogWorld: BeginTearingDown for /Game/FirstPerson/UEDPIE_0_Lvl_Hoshino
+[2026.12.10-05.08.01:746][424]LogCrowdFollowing: Warning: Unable to find RecastNavMesh instance while trying to create UCrowdManager instance
+[2026.12.10-05.08.01:746][424]LogSlate: Window 'HoopRunners プレビュー [NetMode: Server 0]  (64-ビット/PC D3D SM6)' being destroyed
+[2026.12.10-05.08.01:787][424]LogWorld: UWorld::CleanupWorld for Lvl_Hoshino, bSessionEnded=true, bCleanupResources=true
+[2026.12.10-05.08.01:788][424]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.10-05.08.01:788][424]LogWorldPartition: UWorldPartition::Uninitialize : World = /Game/FirstPerson/UEDPIE_0_Lvl_Hoshino.Lvl_Hoshino
+[2026.12.10-05.08.01:794][424]LogNet: World NetDriver shutdown IpNetDriver_7 [GameNetDriver]
+[2026.12.10-05.08.01:794][424]LogNet: DestroyNamedNetDriver: Name:GameNetDriver Def:GameNetDriver IpNetDriver_7 
+[2026.12.10-05.08.01:794][424]LogExit: Name:GameNetDriver Def:GameNetDriver IpNetDriver_7 shut down
+[2026.12.10-05.08.01:794][424]LogPlayLevel: Display: Shutting down PIE online subsystems
+[2026.12.10-05.08.01:798][424]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.10-05.08.01:825][424]LogAudio: Display: Audio Device unregistered from world 'None'.
+[2026.12.10-05.08.01:840][424]LogAudioMixer: Deinitializing Audio Bus Subsystem for audio device with ID 9
+[2026.12.10-05.08.01:840][424]LogAudioMixer: Display: FMixerPlatformXAudio2::StopAudioStream() called. InstanceID=9, StreamState=4
+[2026.12.10-05.08.01:842][424]LogAudioMixer: Display: FMixerPlatformXAudio2::StopAudioStream() called. InstanceID=9, StreamState=2
+[2026.12.10-05.08.01:862][424]LogUObjectHash: Compacting FUObjectHashTables data took   1.12ms
+[2026.12.10-05.08.01:928][425]LogPlayLevel: Display: Destroying online subsystem :Context_18
