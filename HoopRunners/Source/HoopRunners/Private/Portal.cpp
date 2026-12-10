@@ -511,10 +511,16 @@ bool APortal::IsInsidePortalBounds(const FVector& WorldPos) const
 
 bool APortal::CanTeleport(AActor* Actor) const
 {
+    // Actorが無効なら対象外
     if (!IsValid(Actor)) return false;
 
+    // Playerタグが付いていなければ対象外
+    if (!Actor->ActorHasTag(TeleportTag)) return false;
+
+    // テレポート直後なら対象外
     if (RecentlyTeleported.Contains(Actor)) return false;
 
+    // リンク先がなければ対象外
     if (!LinkedPortal) return false;
 
     return true;

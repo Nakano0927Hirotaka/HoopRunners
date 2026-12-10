@@ -15,7 +15,7 @@
 AEnemyStatue::AEnemyStatue()
 {
     // 共通の巡回・追跡AIを停止
-    bAutoRunSharedAI = false;
+    bAutoRunSharedAI = true;
 }
 
 // --------------------------------------------------
@@ -23,44 +23,13 @@ AEnemyStatue::AEnemyStatue()
 // --------------------------------------------------
 void AEnemyStatue::BeginPlay()
 {
-    // 画面に実行確認を表示
-    if (GEngine)
-    {
-        GEngine->AddOnScreenDebugMessage(
-            -1,
-            10.0f,
-            FColor::Red,
-            TEXT("EnemyStatue BeginPlay START")
-        );
-    }
-
-    UE_LOG(LogTemp, Error,
-        TEXT("EnemyStatue BeginPlay START"));
-
     Super::BeginPlay();
-
-    UE_LOG(LogTemp, Error,
-        TEXT("EnemyStatue BeginPlay AFTER SUPER"));
 
     if (!HasAuthority()) return;
 
+    // 銅像の移動速度
     GetCharacterMovement()->SetMovementMode(MOVE_Walking);
-    GetCharacterMovement()->MaxWalkSpeed = BooMoveSpeed;
-
-    AAIController* AI = Cast<AAIController>(GetController());
-
-    if (AI)
-    {
-        AI->StopMovement();
-
-        UE_LOG(LogTemp, Error,
-            TEXT("EnemyStatue AIController OK"));
-    }
-    else
-    {
-        UE_LOG(LogTemp, Error,
-            TEXT("EnemyStatue AIController NULL"));
-    }
+    GetCharacterMovement()->MaxWalkSpeed = PatrolSpeed;
 }
 
 // --------------------------------------------------
@@ -78,74 +47,23 @@ void AEnemyStatue::Tick(float DeltaTime)
 
     AAIController* AI = Cast<AAIController>(GetController());
 
-    if (!AI)
-    {
-        UE_LOG(LogTemp, Error, TEXT("Statue: AIController NULL"));
-        return;
-    }
+    if (!AI) return;
 
-    // 見られている場合は移動停止
+    // プレイヤーに見られている場合
     if (bIsWatched)
     {
-        UE_LOG(LogTemp, Warning, TEXT("Statue: WATCHED - STOP"));
+        // 移動を停止
         AI->StopMovement();
+
+        // 巡回地点を一度リセット
+        bHasPatrolTarget = false;
+        bWaitingAtPatrolPoint = false;
+
         return;
     }
-
-    // 見られていない場合
-    UE_LOG(LogTemp, Warning, TEXT("Statue: NOT WATCHED - MOVE"));
-
-    // 最も近いプレイヤーを取得
-    APawn* Target = FindNearestBooTarget();
-
-    if (!Target)
-    {
-        AI->StopMovement();
-        return;
-    }
-
-    // 移動速度を設定
-    GetCharacterMovement()->MaxWalkSpeed = BooMoveSpeed;
-
-    // 一定間隔で移動先を更新
-    const float CurrentTime = GetWorld()->GetTimeSeconds();
-
-    if (CurrentTime >= NextBooMoveTime)
-    {
-        NextBooMoveTime = CurrentTime + MoveInterval;
-
-        // プレイヤーに向かって移動
-        const EPathFollowingRequestResult::Type Result =
-            AI->MoveToActor(Target, StopDistance);
-
-        // 移動命令の結果を確認
-        FString ResultText;
-
-        switch (Result)
-        {
-        case EPathFollowingRequestResult::Failed:
-            ResultText = TEXT("Failed");
-            break;
-
-        case EPathFollowingRequestResult::AlreadyAtGoal:
-            ResultText = TEXT("AlreadyAtGoal");
-            break;
-
-        case EPathFollowingRequestResult::RequestSuccessful:
-            ResultText = TEXT("RequestSuccessful");
-            break;
-
-        default:
-            ResultText = TEXT("Unknown");
-            break;
-        }
-
-        UE_LOG(LogTemp, Warning,
-            TEXT("Statue: Move Result=%s Target=%s"),
-            *ResultText,
-            *Target->GetName());
-    }
+    TickSharedAI(GetWorld()->GetTimeSeconds(), DeltaTime);
 }
+
 
 // --------------------------------------------------
 // プレイヤーに見られているか確認
@@ -278,4 +196,16 @@ APawn* AEnemyStatue::FindNearestBooTarget() const
     }
 
     return BestTarget;
+}
+
+// --------------------------------------------------
+// 銅像専用の巡回処理
+// --------------------------------------------------
+void AEnemyStatue::TickPatrol(float CurrentTime, float DeltaTime)
+{
+    // 見られている間は巡回しない
+    if (bIsWatched) return;
+
+    // 親クラスの巡回処理を実行
+    Super::TickPatrol(CurrentTime, DeltaTime);
 }

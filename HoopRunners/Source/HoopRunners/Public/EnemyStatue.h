@@ -24,6 +24,9 @@ protected:
     // 最も近いプレイヤーを取得
     APawn* FindNearestBooTarget() const;
 
+    // 銅像専用の巡回処理
+    virtual void TickPatrol(float CurrentTime, float DeltaTime) override;
+
     // 移動速度
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Statue")
     float BooMoveSpeed = 350.0f;
