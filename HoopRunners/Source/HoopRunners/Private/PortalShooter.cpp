@@ -121,7 +121,6 @@ void APortalShooter::ServerFire_Implementation(
 // ============================================================
 // 4. ポータル設置可能判定
 // ============================================================
-
 bool APortalShooter::CanPlacePortal(
     FVector Start,
     FVector Forward,

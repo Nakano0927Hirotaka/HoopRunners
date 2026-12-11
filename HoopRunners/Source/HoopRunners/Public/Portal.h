@@ -147,6 +147,9 @@ protected:
     //==================================================
     // テレポート管理
     //==================================================
+    // テレポート対象として認識するActorタグ
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Portal|Teleport")
+    FName TeleportTag = TEXT("Player");
 
     // Actorの前フレーム位置（平面跨ぎ判定に使用）
     UPROPERTY()
@@ -193,10 +196,8 @@ protected:
     void ProcessTeleport();
 
     // カメラ更新が可能か確認
-    // LinkedPortal/Capture/ViewingPlayer/TextureTargetの有無を確認
     bool CanUpdateCamera() const;
 
-    // CaptureのClipPlaneをリンク先ポータル面に設定
     // リンク先より手前を描画しないようにする
     void SetupClipPlane();
 
