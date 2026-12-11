@@ -1,16 +1,17 @@
 # -*- coding: utf-8 -*-
 """
-本実装のプロジェクトで、移した BP_MapGenerator が仮プロジェクトと同じマップを作るかを確かめる（2026-12-07 作成）。
+マップ生成（BP_MapGenerator）が壊れていないかを確かめる（2026-12-10 作り直し。担当 Kaneko）。
 使い方: レベルに BP_MapGenerator を 1 つ置く → ツール → Python スクリプトを実行 → このファイルを選ぶ。
-結果は「出力ログ」に [MapCheck] で出る。シード 6 つで Generate し、マス目・置き場などの変数・ISM ごとの数と置き方を、
-仮プロジェクトの値（下の EXPECT）と比べる。最後に Seed・ShowCeiling を元に戻して Generate し直す。何も保存しない。
+結果は「出力ログ」に [MapCheck] で出る。シード 6 つで Generate し、次の物を 2026-12-10 時点の値（下の EXPECT）と比べる。
+  マス目・置き場などの変数・ISM ごとの数と置き方・生成で置いたアクタ（鍵部屋のドア・檻）の種類と数と置き方
+最後に Seed・ShowCeiling を元に戻して Generate し直す。何も保存しない（レベルは変更扱いになるので、要らなければ保存しない）。
 """
 import hashlib
 import json
 import unreal
 
 BP_CLASS_PREFIX = "BP_MapGenerator"
-CHECK_SHOW_CEILING = False        # 仮プロジェクトの値は、天井なしで取った
+CHECK_SHOW_CEILING = False        # 基準の値は、天井なしで取った
 VAR_NAMES = ("AncRoom", "AncKind", "AncX", "AncY", "AncYaw", "RoomMinX", "RoomMinY", "RoomSize", "RoomIsKey", "JailRoom", "PatUsed")
 HASH_LEN = 12
 EXPECT = {
@@ -39,8 +40,8 @@ EXPECT = {
     "d26ce7b1146b"
    ],
    "ISM_Door": [
-    8,
-    "41a71b8d65fc"
+    0,
+    "da39a3ee5e6b"
    ],
    "ISM_LineCyan": [
     48,
@@ -122,6 +123,20 @@ EXPECT = {
     108,
     "9981bd0c5725"
    ]
+  },
+  "Spawned": {
+   "BP_EscapeHatch_MapGen_C": [
+    1,
+    "2e5b862d8882"
+   ],
+   "BP_Cage_C": [
+    1,
+    "e73e35bd8c9d"
+   ],
+   "BP_ExitDoor_C": [
+    8,
+    "97503e503ec3"
+   ]
   }
  },
  "1": {
@@ -149,8 +164,8 @@ EXPECT = {
     "826a29b0a98a"
    ],
    "ISM_Door": [
-    7,
-    "e5112e905788"
+    0,
+    "da39a3ee5e6b"
    ],
    "ISM_LineCyan": [
     60,
@@ -232,6 +247,20 @@ EXPECT = {
     12,
     "2deed6a83fee"
    ]
+  },
+  "Spawned": {
+   "BP_EscapeHatch_MapGen_C": [
+    1,
+    "97c0e62132f6"
+   ],
+   "BP_Cage_C": [
+    1,
+    "dc8e7201b719"
+   ],
+   "BP_ExitDoor_C": [
+    7,
+    "e168e14148b5"
+   ]
   }
  },
  "2": {
@@ -259,8 +288,8 @@ EXPECT = {
     "545fc495228b"
    ],
    "ISM_Door": [
-    9,
-    "57f864fddf4a"
+    0,
+    "da39a3ee5e6b"
    ],
    "ISM_LineCyan": [
     48,
@@ -342,6 +371,20 @@ EXPECT = {
     140,
     "0b025580aace"
    ]
+  },
+  "Spawned": {
+   "BP_EscapeHatch_MapGen_C": [
+    1,
+    "e93ef8e23bdd"
+   ],
+   "BP_Cage_C": [
+    1,
+    "77b98a403418"
+   ],
+   "BP_ExitDoor_C": [
+    9,
+    "88203c1ecbcc"
+   ]
   }
  },
  "3": {
@@ -369,8 +412,8 @@ EXPECT = {
     "b9f3184e27f7"
    ],
    "ISM_Door": [
-    8,
-    "ab4fdd58bf19"
+    0,
+    "da39a3ee5e6b"
    ],
    "ISM_LineCyan": [
     84,
@@ -452,6 +495,20 @@ EXPECT = {
     108,
     "54a5fcbf5a03"
    ]
+  },
+  "Spawned": {
+   "BP_EscapeHatch_MapGen_C": [
+    1,
+    "5694b5a8f234"
+   ],
+   "BP_Cage_C": [
+    1,
+    "77b98a403418"
+   ],
+   "BP_ExitDoor_C": [
+    8,
+    "e8361ddbac3f"
+   ]
   }
  },
  "777": {
@@ -479,8 +536,8 @@ EXPECT = {
     "25fa0e16d232"
    ],
    "ISM_Door": [
-    9,
-    "33885a7b86ae"
+    0,
+    "da39a3ee5e6b"
    ],
    "ISM_LineCyan": [
     84,
@@ -562,6 +619,20 @@ EXPECT = {
     28,
     "edb52f21f01f"
    ]
+  },
+  "Spawned": {
+   "BP_EscapeHatch_MapGen_C": [
+    1,
+    "77b98a403418"
+   ],
+   "BP_Cage_C": [
+    1,
+    "8ba7f07619f4"
+   ],
+   "BP_ExitDoor_C": [
+    9,
+    "0a66b4a829fa"
+   ]
   }
  },
  "20261203": {
@@ -589,8 +660,8 @@ EXPECT = {
     "479540f44467"
    ],
    "ISM_Door": [
-    9,
-    "458bc583aa1e"
+    0,
+    "da39a3ee5e6b"
    ],
    "ISM_LineCyan": [
     76,
@@ -672,6 +743,20 @@ EXPECT = {
     0,
     "da39a3ee5e6b"
    ]
+  },
+  "Spawned": {
+   "BP_EscapeHatch_MapGen_C": [
+    1,
+    "49c79d125f5a"
+   ],
+   "BP_Cage_C": [
+    1,
+    "52711f50511c"
+   ],
+   "BP_ExitDoor_C": [
+    9,
+    "259e7368f8d8"
+   ]
   }
  }
 }
@@ -709,6 +794,19 @@ def read_isms(act):
     return res
 
 
+def read_spawned(act):
+    """生成で置いたアクタ = BP_MapGenerator の子で、目印（SpawnTag）の付いた物。"""
+    sp = {}
+    tag = act.get_editor_property("SpawnTag")
+    for a in act.get_attached_actors():
+        if not a.actor_has_tag(tag):
+            continue
+        t = a.get_actor_transform()
+        l, r, s = t.translation, t.rotation.rotator(), t.scale3d
+        sp.setdefault(a.get_class().get_name(), []).append("%.1f,%.1f,%.1f|%.1f|%.3f,%.3f,%.3f" % (l.x, l.y, l.z, r.yaw, s.x, s.y, s.z))
+    return {k: [len(v), h("\n".join(sorted(v)))] for k, v in sp.items()}
+
+
 def main():
     sub = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
     acts = [a for a in sub.get_all_level_actors() if a.get_class().get_name().startswith(BP_CLASS_PREFIX)]
@@ -727,6 +825,7 @@ def main():
             grid = h(",".join(map(str, act.get_editor_property("Grid"))))
             var = h(json.dumps(read_vars(act), sort_keys=True))
             ism = read_isms(act)
+            spawned = read_spawned(act)
             diff = []
             if grid != exp["Grid"]:
                 diff.append("マス目が違う")
@@ -734,15 +833,19 @@ def main():
                 diff.append("置き場・部屋の変数が違う")
             for k in sorted(set(ism) | set(exp["ISM"])):
                 if ism.get(k) != exp["ISM"].get(k):
-                    diff.append("%s: 仮 %s → 今 %s" % (k, exp["ISM"].get(k), ism.get(k)))
+                    diff.append("%s: 基準 %s → 今 %s" % (k, exp["ISM"].get(k), ism.get(k)))
+            for k in sorted(set(spawned) | set(exp["Spawned"])):
+                if spawned.get(k) != exp["Spawned"].get(k):
+                    diff.append("置いた %s: 基準 %s → 今 %s" % (k, exp["Spawned"].get(k), spawned.get(k)))
             total = sum(c for c, _ in ism.values())
-            log("Seed %9s  インスタンス %5d  %s" % (seed, total, "同じ" if not diff else "違う: " + " / ".join(diff)))
+            placed = " ".join("%s×%d" % (k[:-2] if k.endswith("_C") else k, c) for k, (c, _) in sorted(spawned.items()))
+            log("Seed %9s  インスタンス %5d  %s  %s" % (seed, total, placed, "同じ" if not diff else "違う: " + " / ".join(diff)))
             all_ok = all_ok and not diff
     finally:
         act.set_editor_property("Seed", old_seed)
         act.set_editor_property("ShowCeiling", old_ceiling)
         act.call_method("Generate")
-    log("結果: " + ("6 シードとも仮プロジェクトと同じ" if all_ok else "違いがある（上の行を Claude に見せてください）"))
+    log("結果: " + ("6 シードとも基準と同じ（マップ生成は壊れていない）" if all_ok else "違いがある（上の行を Kaneko に見せてください）"))
 
 
 main()
