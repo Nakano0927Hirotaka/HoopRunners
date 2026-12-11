@@ -9,21 +9,35 @@
 #include "Navigation/PathFollowingComponent.h"
 #include "Engine/World.h"
 
-// --------------------------------------------------
-// コンストラクタ
-// --------------------------------------------------
 AEnemyStatue::AEnemyStatue()
 {
     // 共通の巡回・追跡AIを停止
     bAutoRunSharedAI = true;
+
+    // スタティックメッシュコンポーネントを生成
+    StatueMesh = CreateDefaultSubobject<UStaticMeshComponent>(
+        TEXT("StatueMesh")
+    );
+
+    // ルートコンポーネントに取り付け
+    StatueMesh->SetupAttachment(GetRootComponent());
 }
 
-// --------------------------------------------------
-// BeginPlay
-// --------------------------------------------------
 void AEnemyStatue::BeginPlay()
 {
     Super::BeginPlay();
+
+    // 初期状態は通常
+    bIsChasing = false;
+
+    // 元のスケルタルメッシュを非表示
+    GetMesh()->SetVisibility(false);
+
+    // 通常メッシュを設定
+    if (StatueMesh && NormalMesh)
+    {
+        StatueMesh->SetStaticMesh(NormalMesh);
+    }
 
     if (!HasAuthority()) return;
 
@@ -32,9 +46,6 @@ void AEnemyStatue::BeginPlay()
     GetCharacterMovement()->MaxWalkSpeed = PatrolSpeed;
 }
 
-// --------------------------------------------------
-// Tick
-// --------------------------------------------------
 void AEnemyStatue::Tick(float DeltaTime)
 {
     Super::Tick(DeltaTime);
@@ -52,6 +63,9 @@ void AEnemyStatue::Tick(float DeltaTime)
     // プレイヤーに見られている場合
     if (bIsWatched)
     {
+        // 通常メッシュに戻す
+        UpdateStatueMesh(false);
+
         // 移動を停止
         AI->StopMovement();
 
@@ -61,6 +75,11 @@ void AEnemyStatue::Tick(float DeltaTime)
 
         return;
     }
+
+    // 追跡状態のメッシュに変更
+    UpdateStatueMesh(true);
+
+    // AI処理
     TickSharedAI(GetWorld()->GetTimeSeconds(), DeltaTime);
 }
 
@@ -208,4 +227,26 @@ void AEnemyStatue::TickPatrol(float CurrentTime, float DeltaTime)
 
     // 親クラスの巡回処理を実行
     Super::TickPatrol(CurrentTime, DeltaTime);
+}
+
+// --------------------------------------------------
+// 銅像のメッシュ切り替え
+// --------------------------------------------------
+void AEnemyStatue::UpdateStatueMesh(bool bChasing)
+{
+    // 状態が変化していない場合は処理しない
+    if (bIsChasing == bChasing) return;
+
+    bIsChasing = bChasing;
+
+    // 使用するメッシュを取得
+    UStaticMesh* NewMesh = bIsChasing
+        ? ChaseMesh
+        : NormalMesh;
+
+    // メッシュが設定されている場合
+    if (StatueMesh && NewMesh)
+    {
+        StatueMesh->SetStaticMesh(NewMesh);
+    }
 }
